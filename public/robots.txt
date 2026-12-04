@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wijith7.github.io/portfolio/sitemap.xml
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+Sitemap: https://wijith.com/sitemap.xml
