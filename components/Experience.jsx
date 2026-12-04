@@ -1,128 +1,108 @@
+'use client'
 import React from 'react'
 import { motion } from "motion/react"
 
-const Experience = ({ isDarkMode }) => {
-  const companies = [
+const Experience = () => {
+  const roles = [
     {
       name: 'Entura',
       logo: '/entura-logo.jpg',
       position: 'Graduate Data Engineer',
-      period: 'Present',
-      description: 'Working as a Graduate Data Engineer'
+      period: 'Sep 2025 — Present',
+      location: 'Australia',
+      highlights: [
+        'Developing cloud-based data pipelines, monitoring workflows and automated reporting for engineering and infrastructure applications.',
+        'Working across telemetry, APIs, Azure services, SQL, Power BI and time-series data to turn operational data into useful engineering information.',
+        'Supporting digital monitoring solutions across water, dams, mining and tailings environments while keeping reliability, traceability and maintainability in focus.',
+        'Gaining hands-on exposure to field instrumentation including data loggers, cameras, sensors, communications equipment and cabling.',
+        'Collaborating with engineers, field teams, project managers and clients to translate real operational needs into practical digital solutions.'
+      ]
     },
     {
       name: 'Flinders University',
       logo: '/Flinders_University_Logo.jpg',
       position: 'Casual Academic',
-      period: 'Past',
-      description: 'Taught Neural Networks and Machine Learning subjects as a Casual Academic'
+      period: '2025',
+      location: 'Adelaide, Australia',
+      highlights: [
+        'Supported teaching in Neural Networks and Machine Learning.',
+        'Helped students understand technical concepts through practical explanation and problem solving.',
+        'Built on my postgraduate research experience while strengthening communication and mentoring skills.'
+      ]
     },
     {
       name: 'WSO2',
       logo: '/wso2-logo.png',
-      position: 'Previous Position',
-      period: 'Past',
-      description: 'Worked as a Software Engineer'
+      position: 'Software Engineer',
+      period: '2018 — 2020',
+      location: 'Sri Lanka',
+      highlights: [
+        'Worked on software engineering, APIs, developer tooling and real-time technology in a product engineering environment.',
+        'Contributed to application development, authentication and Docs-as-Code initiatives.',
+        'Built a strong foundation in debugging, software architecture, system integration and maintainable engineering practices.'
+      ]
     }
-  ];
+  ]
 
   return (
-    <motion.div
+    <motion.section
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
-      transition={{ duration: 1 }}
-      id="experience" className='w-full px-[12%] py-10 scroll-mt-20'>
+      transition={{ duration: 0.8 }}
+      viewport={{ once: true, amount: 0.1 }}
+      id="experience"
+      className='w-full px-6 sm:px-[8%] py-20 scroll-mt-20'
+    >
+      <p className='text-center mb-2 text-lg font-Ovo text-violet-600 dark:text-violet-400'>Professional journey</p>
+      <h2 className='text-center text-4xl sm:text-5xl font-Ovo'>Experience across software, data and engineering</h2>
+      <p className='text-center max-w-3xl mx-auto mt-5 mb-12 text-gray-600 dark:text-white/70 leading-relaxed'>
+        My career has moved across product software engineering, postgraduate data science, university
+        teaching and engineering consulting. Each stage has added a different perspective to how I design,
+        communicate and troubleshoot technical systems.
+      </p>
 
-      <motion.h4
-        initial={{ y: -20, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.3 }}
-        className='text-center mb-2 text-lg font-Ovo'>Professional Journey</motion.h4>
+      <div className='max-w-5xl mx-auto space-y-6'>
+        {roles.map((role, index) => (
+          <motion.article
+            key={role.name}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: index * 0.1 }}
+            viewport={{ once: true }}
+            className='border border-gray-300 dark:border-white/20 rounded-2xl p-6 sm:p-8 bg-white/60 dark:bg-white/5'
+          >
+            <div className='flex flex-col sm:flex-row gap-5 sm:items-start'>
+              <div className='w-20 h-20 flex-shrink-0 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-3 flex items-center justify-center'>
+                <img src={role.logo} alt={`${role.name} logo`} className='max-w-full max-h-full object-contain' />
+              </div>
 
-      <motion.h2
-        initial={{ y: -20, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.5 }}
-        className='text-center text-5xl font-Ovo'>Work Experience</motion.h2>
+              <div className='flex-1'>
+                <div className='flex flex-col md:flex-row md:items-start md:justify-between gap-2'>
+                  <div>
+                    <h3 className='text-2xl font-semibold text-gray-900 dark:text-white'>{role.position}</h3>
+                    <p className='text-violet-700 dark:text-violet-300 font-medium'>{role.name}</p>
+                  </div>
+                  <div className='text-sm text-gray-500 dark:text-white/60 md:text-right'>
+                    <p>{role.period}</p>
+                    <p>{role.location}</p>
+                  </div>
+                </div>
 
-      <motion.p
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.7 }}
-        className='text-center max-w-2xl mx-auto mt-5 mb-12 font-Ovo'
-      >
-        I&apos;ve had the privilege of working with innovative companies that have shaped my career
-        and contributed to my growth as a software engineer and data professional.
-      </motion.p>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.9 }}
-        className='flex flex-col md:flex-row items-center justify-center gap-12 my-10'
-      >
-        {companies.map((company, index) => (
-          <CompanyCard key={index} company={company} index={index} />
+                <ul className='mt-5 space-y-2 text-sm sm:text-base text-gray-600 dark:text-white/75 leading-relaxed'>
+                  {role.highlights.map((item) => (
+                    <li key={item} className='flex gap-3'>
+                      <span className='text-violet-600 mt-1'>•</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </motion.article>
         ))}
-      </motion.div>
-    </motion.div>
+      </div>
+    </motion.section>
   )
 }
-
-const CompanyCard = ({ company, index }) => {
-  const [imageError, setImageError] = React.useState(false);
-
-  return (
-    <motion.div
-      initial={{ y: 20, opacity: 0 }}
-      whileInView={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, delay: 0.9 + index * 0.2 }}
-      whileHover={{ scale: 1.05, y: -4 }}
-      className='flex flex-col items-center text-center p-8 border border-gray-400 dark:border-white rounded-xl 
-      hover:bg-lightHover dark:hover:bg-darkHover/50 hover:shadow-lg transition-all duration-300 
-      max-w-md w-full group'
-    >
-      {/* Company Logo */}
-      <div className='w-32 h-32 mb-6 flex items-center justify-center bg-white dark:bg-gray-800 rounded-lg p-4 
-      border border-gray-200 dark:border-gray-700 group-hover:border-gray-400 dark:group-hover:border-gray-500 
-      transition-colors relative'>
-        {!imageError ? (
-          <img
-            src={company.logo}
-            alt={`${company.name} logo`}
-            className='object-contain max-w-full max-h-full'
-            onError={() => setImageError(true)}
-          />
-        ) : (
-          <div
-            className='flex items-center justify-center w-full h-full text-4xl font-bold 
-          text-gray-400 dark:text-gray-600 absolute inset-0'
-          >
-            {company.name.charAt(0)}
-          </div>
-        )}
-      </div>
-
-      {/* Company Details */}
-      <h3 className='text-2xl font-bold text-gray-800 dark:text-white mb-2 group-hover:text-gray-900 
-      dark:group-hover:text-gray-100 transition-colors'>
-        {company.name}
-      </h3>
-
-      <p className='text-sm text-gray-600 dark:text-gray-400 mb-2 font-semibold'>
-        {company.position}
-      </p>
-
-      <p className='text-xs text-gray-500 dark:text-gray-500 mb-4'>
-        {company.period}
-      </p>
-
-      <p className='text-sm text-gray-600 dark:text-gray-300 leading-relaxed'>
-        {company.description}
-      </p>
-    </motion.div>
-  );
-};
-
 
 export default Experience
