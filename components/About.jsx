@@ -1,120 +1,133 @@
 import React from 'react'
 import Image from 'next/image'
-import { assets, infoList, toolsData } from '@/assets/assets'
+import { assets, toolsData } from '@/assets/assets'
 import { motion } from "framer-motion"
 
 const About = ({ isDarkMode }) => {
+  const focusAreas = [
+    {
+      title: 'Software & Data Engineering',
+      description: 'APIs, Python, SQL, data pipelines, automation, system integration and maintainable software solutions.'
+    },
+    {
+      title: 'Cloud & Monitoring Platforms',
+      description: 'Azure-based workflows, telemetry, time-series data, dashboards, automated reporting and operational monitoring.'
+    },
+    {
+      title: 'Field to Cloud',
+      description: 'Hands-on exposure to data loggers, cameras, sensors, communications and the physical systems behind engineering data.'
+    },
+    {
+      title: 'Engineering Consulting',
+      description: 'Translating technical requirements into useful solutions while considering users, clients, reliability and business value.'
+    }
+  ]
+
   return (
-    <motion.div id='about' className='w-full px-6 sm:px-[8%] py-10 scroll-mt-20'
+    <motion.section
+      id='about'
+      className='w-full px-6 sm:px-[8%] py-20 scroll-mt-20'
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
-      transition={{ duration: 1 }}
+      transition={{ duration: 0.8 }}
+      viewport={{ once: true, amount: 0.15 }}
     >
-      {/* Section Titles */}
-      <motion.h4
+      <motion.p
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.3 }}
-        className='text-center mb-2 text-base sm:text-lg font-Ovo'
+        transition={{ duration: 0.5 }}
+        className='text-center mb-2 text-base sm:text-lg font-Ovo text-violet-600 dark:text-violet-400'
       >
-        Introduction
-      </motion.h4>
+        About me
+      </motion.p>
 
       <motion.h2
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.5 }}
+        transition={{ duration: 0.5, delay: 0.1 }}
         className='text-center text-3xl sm:text-5xl font-Ovo'
       >
-        About me
+        Building at the intersection of software, data and engineering
       </motion.h2>
 
-      {/* Main Content */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-        className='flex w-full flex-col lg:flex-row items-start gap-10 lg:gap-20 my-12'
-      >
-        {/* Image Section */}
+      <div className='flex w-full flex-col lg:flex-row items-start gap-10 lg:gap-16 mt-12'>
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6 }}
-          className='flex justify-center w-48 sm:w-64 lg:w-80 mx-auto rounded-3xl'
+          className='w-56 sm:w-72 lg:w-80 mx-auto'
         >
-          <Image src={assets.user_image} alt='user' className='w-full rounded-3xl' />
+          <Image
+            src={assets.user_image}
+            alt='Wijith Pathiranage'
+            className='w-full rounded-3xl shadow-lg'
+          />
         </motion.div>
 
-        {/* Text Section */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className='flex-1 text-center sm:text-left'
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className='flex-1'
         >
-          <p className='mb-10 max-w-full text-sm sm:text-base leading-relaxed font-Ovo text-justify'>
-            I am a Data Engineer with a strong foundation in Computer Science and a Master&apos;s degree in Data Science.
-            My expertise lies in designing and developing scalable data solutions, optimizing data pipelines, and leveraging
-            data-driven insights to drive innovation. With experience in both data engineering and software engineering, I enjoy
-            solving complex problems using efficient algorithms and advanced data processing techniques. My skill set includes data pipeline
-            development, database management, data visualization, frontend and backend development, and system optimization, making me well-suited
-            for roles that bridge the gap between software development and data-driven decision-making. I am actively seeking opportunities in
-            Data Engineering, Software Engineering, and Data Analysis, where I can apply my technical expertise to build robust data systems,
-            optimize workflows, and extract valuable insights to enhance business performance.
-          </p>
+          <div className='space-y-5 text-sm sm:text-base leading-relaxed text-gray-700 dark:text-white/80'>
+            <p>
+              I began my professional journey in software engineering, working with application
+              development, APIs, system integration and real-time technologies. That background still
+              shapes how I approach data engineering today: I think in terms of architecture,
+              maintainability, interfaces, failure modes and how the complete system fits together.
+            </p>
+            <p>
+              After completing a Master of Data Science at Flinders University, I moved further into
+              analytics, machine learning, data platforms and engineering data. I also worked as a
+              Casual Academic teaching Neural Networks and Machine Learning, which strengthened my
+              ability to explain complex technical ideas clearly.
+            </p>
+            <p>
+              My current work in engineering consulting has added another dimension: understanding the
+              physical world behind the data. Working with telemetry, monitoring systems and field
+              equipment has shown me that a value on a dashboard may begin with a sensor, pass through
+              a logger and communications network, move through cloud services and databases, and
+              finally support an engineering decision.
+            </p>
+            <p>
+              I also draw on experience from running my own business and working with digital marketing.
+              It taught me to think about customers, usability, communication and value — skills that
+              are particularly useful when turning technical capability into practical consulting
+              outcomes.
+            </p>
+          </div>
 
-          {/* Information Cards */}
-          <motion.ul
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1 }}
-            className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-full'
-          >
-            {infoList.map(({ icon, iconDark, title, description }, index) => (
-              <motion.li
-                whileHover={{ scale: 1.05 }}
-                className='border border-gray-400 rounded-xl p-6 cursor-pointer hover:bg-lightHover 
-                hover:-translate-y-1 duration-500 hover:shadow-lg dark:border-white dark:hover:shadow-white dark:hover:bg-darkHover/50'
-                key={index}
+          <div className='grid grid-cols-1 md:grid-cols-2 gap-4 mt-8'>
+            {focusAreas.map((item) => (
+              <div
+                key={item.title}
+                className='border border-gray-300 dark:border-white/20 rounded-2xl p-5 bg-white/60 dark:bg-white/5'
               >
-                <Image src={isDarkMode ? iconDark : icon} alt={title} className='w-7 mt-3 mx-auto sm:mx-0' />
-                <h3 className='my-4 font-semibold text-gray-700 dark:text-white text-center sm:text-left'>{title}</h3>
-                <p className='text-gray-600 text-sm dark:text-white/80 text-center sm:text-left'>{description}</p>
-              </motion.li>
+                <h3 className='font-semibold text-gray-900 dark:text-white mb-2'>{item.title}</h3>
+                <p className='text-sm leading-relaxed text-gray-600 dark:text-white/70'>{item.description}</p>
+              </div>
             ))}
-          </motion.ul>
+          </div>
 
-          {/* Tools Section */}
-          <motion.h4
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.3, delay: 0.5 }}
-            className='my-6 text-gray-700 font-Ovo dark:text-white/80 text-center sm:text-left'
-          >
-            Tools I use
-          </motion.h4>
+          <h3 className='mt-9 mb-4 text-gray-700 font-Ovo dark:text-white/80 text-lg'>
+            Tools and technologies I work with
+          </h3>
 
-          <motion.ul
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 1.5 }}
-            className='flex flex-wrap justify-center sm:justify-start gap-3 sm:gap-5'
-          >
+          <ul className='flex flex-wrap gap-3 sm:gap-4'>
             {toolsData.map((tool, index) => (
               <motion.li
-                whileHover={{ scale: 1.1 }}
-                className='flex items-center justify-center w-10 sm:w-14 aspect-square border border-gray-400
-                rounded-lg cursor-pointer hover:-translate-y-1 duration-500'
+                whileHover={{ scale: 1.08, y: -3 }}
+                className='flex items-center justify-center w-11 sm:w-14 aspect-square border border-gray-300 dark:border-white/20 rounded-xl'
                 key={index}
               >
-                <Image src={tool} alt='Tool' className='w-5 sm:w-7' />
+                <Image src={tool} alt='Technology tool' className='w-6 sm:w-7' />
               </motion.li>
             ))}
-          </motion.ul>
+          </ul>
         </motion.div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </motion.section>
   )
 }
 
