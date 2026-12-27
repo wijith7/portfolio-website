@@ -249,8 +249,8 @@ export const recoData = [
 ];
 
 export const infoList = [
-    { icon: assets.code_icon, iconDark: assets.code_icon_dark, title: 'Languages', description: 'Java, Python, C++, R, Shell, HTML, CSS, JavaScript, React Js, Next Js' },
-    { icon: assets.edu_icon, iconDark: assets.edu_icon_dark, title: 'Education', description: 'Masters in Data Science, Bsc Special in Computer Science (Pure Mathematics, Applied Mathematics)' },
+    { icon: assets.code_icon, iconDark: assets.code_icon_dark, title: 'Languages', description: 'Java, Python, SQL, JavaScript, C++, R, Shell, HTML and CSS' },
+    { icon: assets.edu_icon, iconDark: assets.edu_icon_dark, title: 'Education', description: 'Master of Data Science and BSc in Computer Science and Mathematics' },
     { icon: assets.project_icon, iconDark: assets.project_icon_dark, title: 'Technical Skills', description: 'Azure data pipelines, SQL, Power BI, telemetry, IoT, APIs, software engineering and data science' }
 ];
 
@@ -263,10 +263,10 @@ export const certificationsData = [
     {
         title: 'Master of Data Science',
         issuer: 'Flinders University',
-        date: '2023-2024',
+        date: '2024',
         credentialUrl: '#',
         badgeImage: '/Master of Data Science .png',
-        description: 'Master\'s degree in Data Science with focus on advanced analytics, machine learning, and data engineering'
+        description: 'Master\'s degree in Data Science with focus on analytics and machine learning, with coursework in ArcGIS and cybersecurity'
     },
     {
         title: 'Bachelor of Science (BSc) - Mathematics & Computer Science',

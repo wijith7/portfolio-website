@@ -1,188 +1,125 @@
-'use client';
+'use client'
 
+import { useEffect, useRef, useState } from 'react'
+import { ArrowUp, ArrowUpRight, BriefcaseBusiness, RotateCcw, Sparkles, X } from 'lucide-react'
 
-import { motion } from 'framer-motion';
-import { Send, Bot, User, Loader2 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+const examples = [
+  ['How has Wijith used Azure?', 'At Entura, Wijith works on telemetry pipelines using Azure Data Factory and Azure SQL. He also builds parameter-driven Power BI reports so engineers can review readings across monitoring locations.'],
+  ['What has he done in the field?', 'Wijith has worked with data loggers, cameras and cabling at tailings dams. That hands-on experience helps him investigate gaps in monitoring data across equipment, communications and software.'],
+  ['What about GIS and cybersecurity?', 'Wijith studied ArcGIS and cybersecurity during his Master of Data Science at Flinders University. His engineering work includes spatial and environmental data. Ask him directly about specific survey workflows or security responsibilities.']
+]
 
 export default function ChatWindow({ onClose }) {
-    const [messages, setMessages] = useState([]);
-    const [isLoading, setIsLoading] = useState(false);
+  const [messages, setMessages] = useState([])
+  const [draft, setDraft] = useState('')
+  const [compare, setCompare] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const input = useRef(null)
+  const log = useRef(null)
 
-    // Initial message
-    useEffect(() => {
-        // Optional: Pre-fill greeting if empty? The array is empty by default which shows the "Hi" placeholder in render.
-    }, []);
+  useEffect(() => {
+    log.current.scrollTop = log.current.scrollHeight
+  }, [messages, busy, error])
 
-    const [input, setInput] = useState(''); // Local state management
+  function reset() {
+    setMessages([])
+    setDraft('')
+    setCompare(false)
+    setError('')
+    input.current.focus()
+  }
 
-    // ... (refs and effects)
+  async function send(event) {
+    event.preventDefault()
+    const question = draft.trim()
+    if (!question || busy) return
+    const next = [...messages, { role: 'user', content: question }]
+    setMessages(next)
+    setBusy(true)
+    setError('')
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), 30000)
+    try {
+      const response = await fetch('/api/chat', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: next.slice(-7), compare }),
+        signal: controller.signal
+      })
+      if (!response.ok) throw new Error()
+      const reply = await response.json()
+      if (!reply.content?.trim()) throw new Error()
+      setMessages([...next, { role: 'assistant', content: reply.content }])
+      setDraft('')
+      setCompare(false)
+    } catch {
+      setMessages(messages)
+      setError('The AI assistant couldn’t reply. Try again or use the résumé and contact links above.')
+    } finally {
+      clearTimeout(timer)
+      setBusy(false)
+      input.current.focus()
+    }
+  }
 
-
-
-    // ... (render)
-
-    const messagesEndRef = useRef(null);
-
-
-
-    const scrollToBottom = () => {
-        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-    };
-
-    useEffect(() => {
-        scrollToBottom();
-    }, [messages]);
-
-    // Manual Handler to bypass Form blocking
-    // Manual Handler to bypass Form blocking
-    // Manual Handler to bypass Form blocking
-    const handleSend = async (e) => {
-        e?.preventDefault();
-        if (!input?.trim()) return;
-
-        const userMsg = {
-            id: Date.now().toString(),
-            role: 'user',
-            content: input
-        };
-
-        setMessages(prev => [...prev, userMsg]);
-        setInput('');
-        setIsLoading(true);
-
-        try {
-            const response = await fetch('/api/chat', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ messages: [...messages, userMsg] })
-            });
-
-            if (!response.ok) throw new Error("Network response was not ok");
-
-            const data = await response.json();
-            let assistantContent = data.content;
-
-            // Magic Command Parser: [[SCROLL: section]]
-            const scrollMatch = assistantContent.match(/\[\[SCROLL: (.*?)\]\]/);
-            if (scrollMatch) {
-                const sectionId = scrollMatch[1];
-                // alert("Auto-Scrolling to: " + sectionId); 
-                const element = document.getElementById(sectionId);
-
-                if (element) {
-                    setTimeout(() => {
-                        element.scrollIntoView({ behavior: 'smooth' });
-                    }, 100);
-                }
-                // Hide the command from the user interface
-                const cleanContent = assistantContent.replace(/\[\[SCROLL: .*?\]\]/, '').trim();
-                assistantContent = cleanContent;
-            }
-
-            const assistantMsg = {
-                id: (Date.now() + 1).toString(),
-                role: 'assistant',
-                content: assistantContent,
-            };
-
-            setMessages(prev => [...prev, assistantMsg]);
-        } catch (error) {
-            console.error("Fetch Error:", error);
-            alert("Error: " + error.message);
-        } finally {
-            setIsLoading(false);
-        }
-    };
-
-    const handleKeyDown = (e) => {
-        if (e.key === 'Enter') {
-            e.preventDefault();
-            handleSend(e);
-        }
-    };
-
-    const handleCustomInputChange = (e) => {
-        setInput(e.target.value);
-    };
-
-    return (
-        <div className="w-[350px] sm:w-[400px] h-[500px] sm:h-[600px] flex flex-col bg-[#1a0b2e]/90 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden font-Outfit">
-            {/* Header */}
-            <div className="flex items-center justify-between p-4 border-b border-white/10 bg-white/5">
-                <div className="flex items-center gap-3">
-                    <div className="relative flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-tr from-purple-500 to-blue-500 shadow-inner">
-                        <Bot className="w-6 h-6 text-white" />
-                        <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-[#1a0b2e] rounded-full"></div>
-                    </div>
-                    <div>
-                        <h3 className="font-semibold text-white">AI Assistant</h3>
-                        <p className="text-xs text-gray-400 flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
-                            Online
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            {/* Messages */}
-            <div className="flex-1 p-4 overflow-y-auto space-y-4 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
-                {messages.length === 0 && (
-                    <div className="flex flex-col items-center justify-center h-full text-center text-gray-400 space-y-2 opacity-60">
-                        <Bot className="w-12 h-12 mb-2" />
-                        <p>Hi! I'm Wijith's AI Assistant.</p>
-                        <p className="text-sm">Ask me about his skills, projects, or experience!</p>
-                    </div>
-                )}
-
-                {messages.map((m) => (
-                    <motion.div
-                        key={m.id}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
-                    >
-                        <div
-                            className={`max-w-[85%] p-3 rounded-2xl text-sm leading-relaxed ${m.role === 'user'
-                                ? 'bg-purple-600 text-white rounded-br-none'
-                                : 'bg-white/10 text-gray-200 border border-white/5 rounded-bl-none'
-                                }`}
-                        >
-                            {m.content}
-                        </div>
-                    </motion.div>
-                ))}
-                {isLoading && (
-                    <div className="flex justify-start">
-                        <div className="bg-white/5 p-3 rounded-2xl rounded-bl-none flex items-center gap-2">
-                            <Loader2 className="w-4 h-4 animate-spin text-purple-400" />
-                            <span className="text-xs text-gray-400">Thinking...</span>
-                        </div>
-                    </div>
-                )}
-                <div ref={messagesEndRef} />
-            </div>
-
-            {/* Input - DIV ONLY (No Form) */}
-            <div className="p-4 border-t border-white/10 bg-white/5">
-                <div className="relative flex items-center">
-                    <input
-                        value={input || ''}
-                        onChange={handleCustomInputChange}
-                        onKeyDown={handleKeyDown}
-                        placeholder="Type a message..."
-                        className="w-full pl-4 pr-12 py-3 bg-black/20 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-purple-500/50 focus:bg-black/30 transition-all font-light"
-                    />
-                    <button
-                        type="button"
-                        onClick={handleSend}
-                        className="absolute right-2 p-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                        disabled={isLoading || !input?.trim()}
-                    >
-                        <Send className="w-4 h-4" />
-                    </button>
-                </div>
-            </div>
+  return (
+    <div className="flex h-full flex-col text-sm leading-relaxed">
+      <header className="flex items-center gap-3 px-5 pt-4">
+        <Sparkles className="text-violet-700 dark:text-violet-300" size={21} />
+        <h2 className="flex-1 font-semibold" id="profile-chat-title">Wijith’s AI profile guide</h2>
+        <button type="button" disabled={busy} aria-label="Clear conversation" title="Clear conversation" onClick={reset} className="p-2 disabled:opacity-40"><RotateCcw size={16} /></button>
+        <button type="button" aria-label="Close chat" onClick={onClose} className="p-2"><X size={19} /></button>
+      </header>
+      <nav aria-label="Portfolio shortcuts" className="flex flex-wrap gap-4 border-b border-zinc-500/20 px-5 py-3 text-xs font-medium">
+        {[['Résumé', '/resume'], ['Case studies', '/#impact'], ['Tools', '/#tools'], ['Contact', '/#contact']].map(([label, href]) =>
+          <a key={label} href={href} onClick={onClose} className="flex items-center gap-1 hover:underline">{label}<ArrowUpRight size={13} /></a>
+        )}
+      </nav>
+      <div ref={log} className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-5">
+        {!messages.length && <>
+          <h3 className="font-Ovo text-2xl leading-tight">What does your team need?</h3>
+          <p>Explore Wijith’s experience or compare a role with examples from his work and studies.</p>
+          <button type="button" aria-pressed={compare} onClick={() => { setCompare(!compare); setError(''); input.current.focus() }}
+            className="flex w-full items-center gap-2 rounded-xl bg-violet-50 p-3 text-left font-medium text-violet-900 hover:bg-violet-100 dark:bg-violet-400/20 dark:text-violet-200">
+            <BriefcaseBusiness size={17} />{compare ? 'Switch to a general question' : 'Compare role requirements'}
+          </button>
+          {compare ? <p>Paste the key requirements below. You’ll get examples of relevant work, related coursework and questions to follow up on.</p> :
+            <div className="space-y-2">{examples.map(([question, answer]) =>
+              <button type="button" key={question} className="flex w-full items-center justify-between rounded-xl border border-zinc-500/25 p-3 text-left hover:border-violet-500"
+                onClick={() => {
+                  setError('')
+                  setMessages([{ role: 'user', content: question }, { role: 'assistant', content: answer }])
+                  input.current.focus()
+                }}>{question}<ArrowUpRight size={15} /></button>
+            )}</div>}
+        </>}
+        <div role="log" aria-label="Conversation" className="space-y-4">
+          {messages.map(({ role, content }, i) =>
+            <p key={i} className={'whitespace-pre-wrap [overflow-wrap:anywhere] ' + (role === 'user' ? 'ml-auto max-w-[90%] rounded-2xl rounded-br-sm bg-zinc-100 px-4 py-3 dark:bg-white/10' : '')}>
+              <span className="sr-only">{role === 'user' ? 'You' : 'Guide'} — </span>{content}
+            </p>
+          )}
+          {busy && <p role="status">Reviewing the profile…</p>}
         </div>
-    );
+        {error && <p role="alert" className="text-rose-700 dark:text-rose-300">{error}</p>}
+      </div>
+      <form onSubmit={send} className="px-4 pb-4 pt-2">
+        <div className="flex items-end gap-2 rounded-2xl border border-zinc-500/30 p-2 focus-within:border-violet-500">
+          <textarea ref={input} value={busy ? '' : draft} readOnly={busy} maxLength={5000}
+            rows={compare && !busy ? 4 : 2} aria-label={compare ? 'Role requirements' : 'Question about Wijith'}
+            placeholder={compare ? 'Paste public role requirements…' : 'Ask about skills or experience…'}
+            className="min-w-0 flex-1 resize-none bg-transparent p-1 text-base leading-5 outline-none"
+            onChange={event => setDraft(event.target.value)}
+            onKeyDown={event => {
+              if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing && !compare) {
+                event.preventDefault()
+                event.currentTarget.form.requestSubmit()
+              }
+            }} />
+          <button disabled={!draft.trim() || busy} aria-label="Send message" className="rounded-full bg-violet-700 p-2.5 text-white disabled:opacity-40"><ArrowUp size={18} /></button>
+        </div>
+        <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-300">Messages go to OpenAI. Omit private details. Confirm important information with Wijith.</p>
+      </form>
+    </div>
+  )
 }

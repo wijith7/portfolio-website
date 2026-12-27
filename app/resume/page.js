@@ -23,7 +23,7 @@ const Resume = () => {
         skills: {
             languages: ["Java", "Python", "SQL", "JavaScript", "R", "C++", "Ballerina"],
             frameworks: ["Spring Boot", "React.js", "Next.js", "Node.js"],
-            cloudData: ["Azure Data Factory", "Azure SQL", "Event Hubs", "Azure Functions", "Power BI", "Report Builder", "Telemetry", "APIs", "Apache Kafka"],
+            cloudData: ["Azure Data Factory", "Azure SQL", "Event Hubs", "Azure Functions", "Power BI", "Report Builder", "Telemetry", "LoggerNet", "PI Vision", "APIs", "Apache Kafka"],
             devOps: ["CI/CD", "Git/GitHub", "Jenkins", "Docker", "Jira", "Agile/Scrum"]
         },
         experience: [
@@ -67,7 +67,7 @@ const Resume = () => {
                 degree: "Master of Data Science (Research)",
                 institution: "Flinders University",
                 period: "2022 – 2024",
-                details: "Distinction. Chancellor's Letter of Commendation. Golden Key invitation. Best Project Award finalist. Research focused on Hospital Emergency Department functionality."
+                details: "Distinction. Chancellor's Letter of Commendation. Golden Key invitation. Best Project Award finalist. Studied ArcGIS and cybersecurity. Researched emergency department operations using graph analysis."
             },
             {
                 degree: "Bachelor of Science (Special in Computer Science)",
@@ -141,7 +141,7 @@ const Resume = () => {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
 
                     {/* Left Column (Experience & Education) */}
-                    <div className="col-span-2 space-y-6">
+                    <div className="md:col-span-2 space-y-6">
 
                         {/* Experience */}
                         <section>

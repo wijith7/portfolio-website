@@ -1,75 +1,22 @@
-'use client';
+'use client'
 
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { MessageCircle, X, Sparkles } from 'lucide-react';
-import ChatWindow from './ChatWindow';
+import { useRef } from 'react'
+import { MessageCircle } from 'lucide-react'
+import ChatWindow from './ChatWindow'
 
 export default function ChatWidget() {
-    const [isOpen, setIsOpen] = useState(false);
-    const [isMounted, setIsMounted] = useState(false);
-
-    useEffect(() => {
-        setIsMounted(true);
-    }, []);
-
-    if (!isMounted) return null;
-
-    return (
-        <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4">
-            <AnimatePresence>
-                {isOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                        className="origin-bottom-right"
-                    >
-                        <ChatWindow onClose={() => setIsOpen(false)} />
-                    </motion.div>
-                )}
-            </AnimatePresence>
-
-            <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => setIsOpen(!isOpen)}
-                className={`relative flex items-center justify-center w-14 h-14 rounded-full shadow-lg backdrop-blur-md transition-all duration-300 ${isOpen
-                    ? 'bg-red-500/80 hover:bg-red-600'
-                    : 'bg-white/10 hover:bg-white/20 border border-white/20'
-                    }`}
-            >
-                <AnimatePresence mode="wait">
-                    {isOpen ? (
-                        <motion.div
-                            key="close"
-                            initial={{ rotate: -90, opacity: 0 }}
-                            animate={{ rotate: 0, opacity: 1 }}
-                            exit={{ rotate: 90, opacity: 0 }}
-                        >
-                            <X className="w-6 h-6 text-white" />
-                        </motion.div>
-                    ) : (
-                        <motion.div
-                            key="chat"
-                            initial={{ rotate: 90, opacity: 0 }}
-                            animate={{ rotate: 0, opacity: 1 }}
-                            exit={{ rotate: -90, opacity: 0 }}
-                            className="relative"
-                        >
-                            <MessageCircle className="w-7 h-7 text-white" />
-                            {/* Optional: 'Notification' dot or Sparkle to draw attention */}
-                            <motion.div
-                                animate={{ scale: [1, 1.2, 1] }}
-                                transition={{ repeat: Infinity, duration: 2 }}
-                                className="absolute -top-1 -right-1"
-                            >
-                                <Sparkles className="w-3 h-3 text-yellow-300 fill-yellow-300" />
-                            </motion.div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
-            </motion.button>
-        </div>
-    );
+  const dialog = useRef(null)
+  return (
+    <div className="print:hidden">
+      <button type="button" aria-haspopup="dialog" onClick={() => dialog.current.showModal()}
+        className="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-full bg-zinc-900 px-4 py-3 text-sm font-medium text-white shadow-lg transition hover:bg-violet-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-violet-100">
+        <MessageCircle size={18} aria-hidden /> Ask about Wijith
+      </button>
+      <dialog ref={dialog} aria-labelledby="profile-chat-title"
+        onClick={event => { if (event.target === event.currentTarget) dialog.current.close() }}
+        className="fixed inset-auto bottom-3 right-3 m-0 h-[min(650px,calc(100dvh-1.5rem))] max-h-none w-[min(416px,calc(100vw-1.5rem))] max-w-none overflow-hidden rounded-3xl bg-white p-0 text-zinc-900 shadow-2xl ring-1 ring-black/10 backdrop:bg-black/20 dark:bg-zinc-900 dark:text-white dark:ring-white/20 sm:bottom-6 sm:right-6 sm:h-[min(650px,calc(100dvh-3rem))]">
+        <ChatWindow onClose={() => dialog.current.close()} />
+      </dialog>
+    </div>
+  )
 }

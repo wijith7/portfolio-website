@@ -1,6 +1,7 @@
+import { toolGroups, coursework } from '@/assets/profileTools'
 import React from 'react'
 import Image from 'next/image'
-import { assets, infoList, toolsData } from '@/assets/assets'
+import { assets, infoList } from '@/assets/assets'
 import { motion } from "framer-motion"
 
 const About = ({ isDarkMode }) => {
@@ -43,7 +44,7 @@ const About = ({ isDarkMode }) => {
           transition={{ duration: 0.6 }}
           className='flex justify-center w-48 sm:w-64 lg:w-80 mx-auto rounded-3xl'
         >
-          <Image src={assets.user_image} alt='user' className='w-full rounded-3xl' />
+          <Image src={assets.user_image} alt='Wijith Pathiranage' className='w-full rounded-3xl' />
         </motion.div>
 
         {/* Text Section */}
@@ -53,8 +54,11 @@ const About = ({ isDarkMode }) => {
           transition={{ duration: 0.6, delay: 0.8 }}
           className='flex-1 text-center sm:text-left'
         >
-          <p className='mb-10 max-w-full text-sm sm:text-base leading-relaxed font-Ovo text-justify'>
-            I enjoy understanding how things work, from instruments collecting data in the field to the software and cloud platforms that turn it into useful engineering insights. My background in enterprise software engineering and a Master&apos;s degree in Data Science from Flinders University helps me connect reliable systems with meaningful analytics. My experience in business and digital marketing also shapes how I approach consulting, understand customer needs and design intuitive solutions. I work across telemetry, cloud data pipelines, reporting and field equipment, collaborating with engineers to solve practical problems.
+          <p className='mb-4 max-w-full text-sm sm:text-base leading-relaxed font-Ovo text-left'>
+            I work with the equipment that records data and the software that makes it useful. When a reading goes missing, I can follow its path from a field logger through the network to a cloud pipeline and an engineering report.
+          </p>
+          <p className="mb-8 font-Ovo leading-relaxed">
+            Running my own business and working in digital marketing taught me to ask what a customer needs to decide before I design a solution. In consulting, that question guides which trends I show, how I label them and what an engineer sees first.
           </p>
 
           {/* Information Cards */}
@@ -66,9 +70,7 @@ const About = ({ isDarkMode }) => {
           >
             {infoList.map(({ icon, iconDark, title, description }, index) => (
               <motion.li
-                whileHover={{ scale: 1.05 }}
-                className='border border-gray-400 rounded-xl p-6 cursor-pointer hover:bg-lightHover 
-                hover:-translate-y-1 duration-500 hover:shadow-lg dark:border-white dark:hover:shadow-white dark:hover:bg-darkHover/50'
+                className='rounded-2xl border border-zinc-500/20 p-5'
                 key={index}
               >
                 <Image src={isDarkMode ? iconDark : icon} alt={title} className='w-7 mt-3 mx-auto sm:mx-0' />
@@ -78,33 +80,21 @@ const About = ({ isDarkMode }) => {
             ))}
           </motion.ul>
 
-          {/* Tools Section */}
-          <motion.h4
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.3, delay: 0.5 }}
-            className='my-6 text-gray-700 font-Ovo dark:text-white/80 text-center sm:text-left'
-          >
-            Tools I use
-          </motion.h4>
-
-          <motion.ul
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 1.5 }}
-            className='flex flex-wrap justify-center sm:justify-start gap-3 sm:gap-5'
-          >
-            {toolsData.map((tool, index) => (
-              <motion.li
-                whileHover={{ scale: 1.1 }}
-                className='flex items-center justify-center w-10 sm:w-14 aspect-square border border-gray-400
-                rounded-lg cursor-pointer hover:-translate-y-1 duration-500'
-                key={index}
-              >
-                <Image src={tool} alt='Tool' className='w-5 sm:w-7' />
-              </motion.li>
-            ))}
-          </motion.ul>
+          <section id="tools" className="mt-9 scroll-mt-24 text-left" aria-labelledby="tools-title">
+            <h3 id="tools-title" className="font-Ovo text-2xl">Tools I use</h3>
+            <dl className="mt-3 divide-y divide-zinc-500/20 text-sm leading-relaxed">
+              {toolGroups.map(([group, tools]) => (
+                <div key={group} className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr]">
+                  <dt className="font-medium">{group}</dt>
+                  <dd className="text-zinc-600 dark:text-zinc-300">{tools}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-4 rounded-2xl bg-violet-50 p-5 text-sm leading-relaxed dark:bg-violet-400/10">
+              <h4 className="mb-1 font-medium text-violet-900 dark:text-violet-200">GIS &amp; cybersecurity · Postgraduate study</h4>
+              <p>{coursework}</p>
+            </div>
+          </section>
         </motion.div>
       </motion.div>
     </motion.div>
