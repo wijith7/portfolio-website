@@ -32,9 +32,11 @@ export default function ReadingTrail() {
       const position = progress * (nodes.length - 1)
       const current = Math.min(Math.floor(position), nodes.length - 2)
       const phase = position - current
-      // Draw from the active instrument, then carry its successor into place.
-      const draw = clamp(phase / 0.55)
-      const reveal = clamp((phase - 0.52) / 0.14)
+      // Draw the connection ahead of the reading, then fade it into the next device.
+      const draw = clamp(phase / 0.38)
+      const travel = clamp((phase - 0.04) / 0.62)
+      const reveal = clamp((phase - 0.36) / 0.12)
+      const glow = clamp(travel / 0.08) * clamp((1 - travel) / 0.08)
       const lift = clamp((phase - 0.7) / 0.3)
       const fade = clamp((lift - 0.1) / 0.65)
 
@@ -46,8 +48,10 @@ export default function ReadingTrail() {
       track.style.setProperty('--length', draw)
       track.style.setProperty('--start', (-lift * 100) + '%')
       track.style.setProperty('--wire', 1 - fade)
-      track.style.setProperty('--tip', (draw * (1 - reveal) * 100) + '%')
-      track.style.setProperty('--arrow', (1 - reveal) + (current < nodes.length - 2 ? lift : 0))
+      track.style.setProperty('--travel', (travel * 100) + '%')
+      track.style.setProperty('--glow', glow)
+      track.style.setProperty('--arrow-offset', (lift > 0 ? (1 - lift) * 100 : 0) + '%')
+      track.style.setProperty('--arrow', clamp(1 - phase / 0.08) + (current < nodes.length - 2 ? lift : 0))
     }
 
     function schedule() {
@@ -71,7 +75,10 @@ export default function ReadingTrail() {
 
   return (
     <div ref={rail} className={styles.rail} aria-hidden="true">
-      <div className={styles.wire} />
+      <div className={styles.connection}>
+        <div className={styles.wire} />
+        <span className={styles.packet} />
+      </div>
       {stages.map((Icon, index) => (
         <span key={index} className={styles.node} data-stage={index}>
           <Icon />

@@ -1,35 +1,49 @@
 .rail {
-  --ink: #6d28d9;
-  --paper: #fff;
-  --size: 34px;
+  --size: 44px;
+  --dot: 7px;
   --length: 0;
-  --tip: 0%;
+  --travel: 0%;
   --arrow: 1;
   position: fixed;
-  z-index: 20;
+  z-index: -1;
   left: 3.3vw;
   top: 43%;
-  height: min(19vh, 9rem);
+  height: clamp(108px, 22vh, 11rem);
   width: 2px;
-  color: var(--ink);
+  color: inherit;
+  opacity: .78;
   pointer-events: none;
   user-select: none;
 }
 
-:global(.dark) .rail {
-  --ink: #c4b5fd;
-  --paper: #11001f;
+.connection {
+  position: absolute;
+  top: calc(var(--start, 0%) + var(--size) / 2);
+  width: 100%;
+  height: calc(100% - var(--size));
+  opacity: var(--wire, 1);
 }
 
 .wire {
   position: absolute;
-  top: var(--start, 0%);
-  width: 100%;
-  height: 100%;
-  opacity: var(--wire, 1);
+  inset: 0;
+  opacity: .26;
   transform-origin: top;
   transform: scaleY(var(--length));
   background: currentColor;
+}
+
+.packet {
+  position: absolute;
+  top: var(--travel);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  opacity: var(--glow, 0);
+  background: currentColor;
+  box-shadow: 0 0 5px currentColor, 0 0 12px currentColor;
 }
 
 .node, .arrow {
@@ -44,20 +58,20 @@
 .node {
   top: 0;
   transform: translate(-50%, -50%);
-  border: 1px solid currentColor;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
   border-radius: 50%;
-  background: var(--paper);
+  color: color-mix(in srgb, currentColor 72%, transparent);
   opacity: 0;
 }
 
 .node[data-stage="0"] { opacity: 1; }
 
-.rail svg { width: 60%; height: 60%; }
+.rail svg { width: 65%; height: 65%; }
 
 .arrow {
-  top: var(--tip);
+  top: var(--arrow-offset, 0%);
   transform: translate(-50%, 50%);
-  opacity: var(--arrow);
+  opacity: calc(.7 * var(--arrow));
 }
 
 .arrow svg { animation: hint 1.6s ease-in-out 3; }
@@ -68,12 +82,12 @@
 }
 
 @media (max-width: 1099px) {
-  .rail { --size: 22px; left: 12px; }
+  .rail { --size: 30px; --dot: 6px; left: 17px; }
   .rail svg { width: 75%; height: 75%; }
 }
 
 @media (max-width: 639px) {
-  .rail { --size: 18px; left: 9px; width: 1px; }
+  .rail { --size: 22px; --dot: 5px; left: 12px; width: 1px; }
 }
 
 @media (prefers-reduced-motion: reduce), print {
