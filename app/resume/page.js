@@ -1,15 +1,6 @@
 'use client'
-import React, { useRef } from 'react'
-import Image from 'next/image'
-import { assets } from '@/assets/assets'
-
 const Resume = () => {
-    const resumeRef = useRef();
-
-    const handlePrint = () => {
-        window.print();
-    }
-
+    // Keep the typeset two-page PDF in public/ in sync with changes to this profile.
     const resumeData = {
         name: "Wijith Pathiranage",
         title: "Data & Software Engineer",
@@ -35,9 +26,9 @@ const Resume = () => {
                 location: "Australia",
                 description: [
                     "Develop Azure-based telemetry pipelines and curated time-series data for engineering monitoring.",
-                    "Build Power BI dashboards and automate reporting. Support data quality checks and historical data recovery.",
+                    "Build Power BI dashboards, automate reports, check data quality and recover historical readings.",
                     "Group rainfall and instrument charts together in consistent A4 reports. Site and date filters let engineers compare trends over the same period.",
-                    "Integrate data loggers, cameras and remote monitoring systems; collaborate with engineers and clients.",
+                    "Work with engineers and clients to integrate loggers and cameras into remote monitoring systems.",
                     "Co-authored an ANCOLD 2026 conference paper on resilient digital monitoring architectures."
                 ]
             },
@@ -47,7 +38,7 @@ const Resume = () => {
                 period: "Jul – Sep 2025",
                 location: "Adelaide, Australia",
                 description: [
-                    "Taught undergraduate and postgraduate students core AI concepts through neural networks and machine learning.",
+                    "Taught neural networks and machine learning to undergraduate and postgraduate students.",
                     "Assisted in research projects and provided mentorship on complex data science topics."
                 ]
             },
@@ -69,13 +60,13 @@ const Resume = () => {
                 degree: "Master of Data Science (Research)",
                 institution: "Flinders University",
                 period: "2022 – 2024",
-                details: "Distinction. Chancellor's Letter of Commendation. Golden Key invitation. Best Project Award finalist. Studied ArcGIS and cybersecurity. Researched emergency department operations using graph analysis."
+                details: "Graduated with Distinction. Studied ArcGIS and cybersecurity. Used graph analysis to investigate hospital emergency department operations."
             },
             {
                 degree: "Bachelor of Science (Special in Computer Science)",
                 institution: "Eastern University / Jaffna University",
                 period: "2012 – 2018",
-                details: "GPA: 3.08/4.0. Specialization in Pure Mathematics, Applied Mathematics, and Computer Science."
+                details: "GPA: 3.08/4.0. Specialisation in Pure Mathematics, Applied Mathematics, and Computer Science."
             }
         ],
         certifications: [
@@ -91,20 +82,20 @@ const Resume = () => {
         <div className="min-h-screen bg-gray-100 py-10 dark:bg-gray-900 print:bg-white print:p-0">
             {/* Download Button (Hidden in Print) */}
             <div className="max-w-4xl mx-auto mb-6 flex justify-end print:hidden px-4">
-                <button
-                    onClick={handlePrint}
+                <a
+                    href="/Resume_Wijith_Pathiranage.pdf"
+                    download="Resume_Wijith_Pathiranage.pdf"
                     className="flex items-center gap-2 px-6 py-2.5 bg-darkHover text-white rounded-full hover:scale-105 transition-transform shadow-md"
                 >
-                    <span>Download PDF</span>
+                    <span>Download PDF · 2 A4 pages</span>
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                     </svg>
-                </button>
+                </a>
             </div>
 
             {/* Resume Page (A4 Aspect Ratio) */}
             <div
-                ref={resumeRef}
                 className="max-w-[210mm] mx-auto bg-white p-[10mm] md:p-[15mm] shadow-2xl rounded-sm text-gray-800 print:shadow-none print:max-w-full print:p-0 print:m-0"
                 style={{ minHeight: '297mm' }}
             >
@@ -175,7 +166,7 @@ const Resume = () => {
                                 <a href="https://wijith.com/#design" className="underline underline-offset-2">Portfolio and AI guide</a>
                             </h4>
                             <p className="text-sm text-gray-700 leading-relaxed mt-1">
-                                Designed a responsive Next.js chat interface with two entry points. Recruiters can paste role requirements to compare them with my experience. Other visitors can explore suggested questions or go straight to case studies and my résumé.
+                                Designed a responsive Next.js chat interface. Recruiters can compare role requirements with my experience. Visitors can explore suggested questions or go straight to case studies and my résumé.
                             </p>
                         </section>
 
