@@ -7,22 +7,22 @@ const Experience = ({ isDarkMode }) => {
       name: 'Entura',
       logo: '/entura-logo.jpg',
       position: 'Graduate Data Engineer',
-      period: 'Present',
-      description: 'Working as a Graduate Data Engineer'
+      period: 'Sep 2025 – Present',
+      description: 'Contributing to cloud telemetry pipelines, automated engineering reporting, monitoring dashboards, field instrumentation integration and operational troubleshooting. Collaborating with engineers and clients across water, renewable energy, mining and environmental infrastructure.'
     },
     {
       name: 'Flinders University',
       logo: '/Flinders_University_Logo.jpg',
       position: 'Casual Academic',
-      period: 'Past',
-      description: 'Taught Neural Networks and Machine Learning subjects as a Casual Academic'
+      period: 'Jul – Sep 2025',
+      description: 'Supported university teaching in neural networks and machine learning, helping students connect theoretical concepts with practical applications.'
     },
     {
       name: 'WSO2',
       logo: '/wso2-logo.png',
-      position: 'Previous Position',
-      period: 'Past',
-      description: 'Worked as a Software Engineer'
+      position: 'Software Engineer',
+      period: 'Jun 2018 – Feb 2020',
+      description: 'Developed enterprise software, API integrations and authentication solutions, and contributed to open-source stream processing and documentation automation.'
     }
   ];
 
@@ -59,7 +59,7 @@ const Experience = ({ isDarkMode }) => {
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         transition={{ duration: 0.6, delay: 0.9 }}
-        className='flex flex-col md:flex-row items-center justify-center gap-12 my-10'
+        className='flex flex-col lg:flex-row items-stretch justify-center gap-6 my-10'
       >
         {companies.map((company, index) => (
           <CompanyCard key={index} company={company} index={index} />
@@ -80,7 +80,7 @@ const CompanyCard = ({ company, index }) => {
       whileHover={{ scale: 1.05, y: -4 }}
       className='flex flex-col items-center text-center p-8 border border-gray-400 dark:border-white rounded-xl 
       hover:bg-lightHover dark:hover:bg-darkHover/50 hover:shadow-lg transition-all duration-300 
-      max-w-md w-full group'
+      max-w-md w-full mx-auto group'
     >
       {/* Company Logo */}
       <div className='w-32 h-32 mb-6 flex items-center justify-center bg-white dark:bg-gray-800 rounded-lg p-4 
