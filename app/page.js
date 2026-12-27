@@ -1,5 +1,5 @@
 'use client'
-import ReadingTrail, { ReadingResult } from "@/components/ReadingTrail";
+import ReadingTrail from "@/components/ReadingTrail";
 import Header from "@/components/Header";
 import Navbar from "@/components/Navbar";
 import About from "@/components/About";
@@ -57,7 +57,6 @@ export default function Home() {
       <Certifications isDarkMode={isDarkMode} />
       <Gallery isDarkMode={isDarkMode} />
       <Contact isDarkMode={isDarkMode} />
-      <ReadingResult />
       <Footer isDarkMode={isDarkMode} />
     </>
   );

@@ -1,47 +1,53 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { Waves, HardDrive, Radio, Cloud, ChartNoAxesCombined, ArrowDown } from 'lucide-react'
+import { ArrowDown, HardDrive, Radio, Cloud, ChartNoAxesCombined } from 'lucide-react'
 import styles from './ReadingTrail.module.css'
 
-const stages = [
-  ['Sensor', Waves],
-  ['Logger', HardDrive],
-  ['Signal', Radio],
-  ['Cloud', Cloud],
-  ['Trend', ChartNoAxesCombined]
-]
+function LevelSensor() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+      <path d="M12 2v5M2 14q2-2 4 0t3 0m6 0q2-2 4 0t3 0M2 20q2-2 5 0t5 0 5 0 5 0" />
+      <rect x="9" y="7" width="6" height="10" rx="2" />
+    </svg>
+  )
+}
 
-const clamp = value => Math.max(0, Math.min(1, value))
+const stages = [LevelSensor, HardDrive, Radio, Cloud, ChartNoAxesCombined]
+const clamp = value => Math.min(1, Math.max(0, value))
 
 export default function ReadingTrail() {
   const rail = useRef(null)
 
   useEffect(() => {
     const track = rail.current
-    const scene = document.getElementById('reading-result')
-    const stops = track.querySelectorAll('[data-stop]')
+    const nodes = track.querySelectorAll('[data-stage]')
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
     let frame = 0
-    let lastStop = -1
 
     function update() {
       frame = 0
-      const height = window.innerHeight
-      const range = Math.max(1, document.documentElement.scrollHeight - height)
-      const progress = window.scrollY >= range - 1 ? 1 : clamp(window.scrollY / range)
-      const active = Math.floor(progress * (stops.length - 1) + 0.0001)
-      // Fill the plot as it enters the viewport, including on short screens.
-      const top = scene.getBoundingClientRect().top
-      const reveal = Math.max(clamp((height - top) / Math.min(300, height * 0.7)), clamp((progress - 0.99) * 100))
-      track.style.setProperty('--travel', progress)
-      scene.style.setProperty('--remaining', 1 - reveal)
-      if (lastStop !== active) {
-        stops.forEach((stop, index) => {
-          stop.dataset.state = index === active ? 'current' : index < active ? 'past' : 'next'
-        })
-        lastStop = active
-      }
+      const range = document.documentElement.scrollHeight - window.innerHeight
+      const progress = range <= 0 ? 1 : clamp(window.scrollY / Math.max(1, range - 1))
+      const position = progress * (nodes.length - 1)
+      const current = Math.min(Math.floor(position), nodes.length - 2)
+      const phase = position - current
+      // Draw from the active instrument, then carry its successor into place.
+      const draw = clamp(phase / 0.55)
+      const reveal = clamp((phase - 0.52) / 0.14)
+      const lift = clamp((phase - 0.7) / 0.3)
+      const fade = clamp((lift - 0.1) / 0.65)
+
+      nodes.forEach((node, index) => {
+        const offset = index - current
+        node.style.opacity = offset === 0 ? 1 - fade : offset === 1 ? reveal : 0
+        node.style.top = ((offset - lift) * 100) + '%'
+      })
+      track.style.setProperty('--length', draw)
+      track.style.setProperty('--start', (-lift * 100) + '%')
+      track.style.setProperty('--wire', 1 - fade)
+      track.style.setProperty('--tip', (draw * (1 - reveal) * 100) + '%')
+      track.style.setProperty('--arrow', (1 - reveal) + (current < nodes.length - 2 ? lift : 0))
     }
 
     function schedule() {
@@ -64,52 +70,14 @@ export default function ReadingTrail() {
   }, [])
 
   return (
-    <>
-      <p className={styles.invitation}>
-        <ArrowDown size={14} aria-hidden="true" /> Scroll to follow a water level reading
-      </p>
-      <div className={styles.rail} ref={rail} aria-hidden="true">
-        <div className={styles.fill} />
-        <div className={styles.pulse} />
-        {stages.map(([name, Icon], i) => (
-          <div key={name} className={styles.stop} data-stop="" data-state={i ? 'next' : 'current'}
-            style={{ top: (100 * i / (stages.length - 1)) + '%' }}>
-            <Icon size={16} strokeWidth={1.7} />
-            <span>{name}</span>
-          </div>
-        ))}
-      </div>
-    </>
-  )
-}
-
-export function ReadingResult() {
-  return (
-    <figure className={styles.result} id="reading-result">
-      <svg viewBox="0 0 440 116" fill="none" stroke="currentColor" strokeWidth="1.7"
-        strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        {/* Reservoir, embankment and a submerged level sensor */}
-        <path d="M6 55 41 23 57 38 75 17 110 55M87 35l12-8 34 28" opacity=".22" />
-        <path d="M6 57H117L99 100H6Z" fill="currentColor" fillOpacity=".07" stroke="none" />
-        <path d="M6 57H117M15 68h23m39 1h21M26 86h18m35 1h15" opacity=".55" />
-        <path d="M98 100l22-51h14l19 51M6 100h158M129 58l12 34" />
-        <path d="M61 77V41H126V31" />
-        <rect x="57" y="77" width="8" height="13" rx="3" fill="currentColor" />
-        <rect x="119" y="17" width="14" height="14" rx="2" />
-        <path d="M126 17V9m6 1q4 3 0 6m5-10q8 7 0 14" />
-        {/* Cloud link and engineering plot */}
-        <path d="M150 24h14q8 0 8 8v19q0 8 8 8h18m53 0h40" strokeDasharray="2 5" opacity=".65" />
-        <path d="M211 69a11 11 0 0 1-1-22 16 16 0 0 1 31 3 10 10 0 0 1-1 19Z" />
-        <rect x="292" y="17" width="142" height="83" rx="9" />
-        <path d="M305 36h116M305 58h116M305 81h116M334 29v59m29-59v59m29-59v59" opacity=".16" />
-        <path className={styles.plot} pathLength="1" strokeWidth="2.6"
-          d="M305 77l12-5 12 2 14-12 10 3 16-24 12 7 13-11 12 8 14-4" />
-        <circle className={styles.point} cx="420" cy="41" r="4" fill="currentColor" />
-      </svg>
-      <figcaption>
-        <h2 className="font-Ovo text-3xl sm:text-4xl">From one reading to a trend</h2>
-        <p>A sensor measures the water level. A logger records it and sends it to the cloud. Plotted alongside earlier readings, it helps an engineer see how quickly the water is rising.</p>
-      </figcaption>
-    </figure>
+    <div ref={rail} className={styles.rail} aria-hidden="true">
+      <div className={styles.wire} />
+      {stages.map((Icon, index) => (
+        <span key={index} className={styles.node} data-stage={index}>
+          <Icon />
+        </span>
+      ))}
+      <span className={styles.arrow}><ArrowDown /></span>
+    </div>
   )
 }
