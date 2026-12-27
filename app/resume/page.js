@@ -19,11 +19,12 @@ const Resume = () => {
             linkedin: "linkedin.com/in/wijith7/",
             portfolio: "www.wijith.com",
         },
-        summary: "Data and software engineer with a Master of Data Science from Flinders University. Builds telemetry pipelines and reports for water, renewable energy and mining projects. Taught neural networks and machine learning at Flinders. Brings experience in business ownership, digital marketing and social media analytics to client consulting.",
+        summary: "Data and software engineer with a Master of Data Science from Flinders University. Applies UI/UX design to monitoring dashboards and reports across water, renewable energy and mining. Taught neural networks and machine learning at Flinders. Draws on business ownership, digital marketing and social media analytics in client consulting.",
         skills: {
             languages: ["Java", "Python", "SQL", "JavaScript", "R", "C++", "Ballerina"],
             frameworks: ["Spring Boot", "React.js", "Next.js", "Node.js", "Vercel AI SDK", "OpenAI API"],
             cloudData: ["Azure Data Factory", "Azure SQL", "Event Hubs", "Azure Functions", "Power BI", "Report Builder", "Telemetry", "LoggerNet", "PI Vision", "APIs", "Apache Kafka"],
+            design: ["Dashboard design", "Visual hierarchy", "Responsive layouts", "Interaction design"],
             devOps: ["CI/CD", "Git/GitHub", "Jenkins", "Docker", "Jira", "Agile/Scrum"]
         },
         experience: [
@@ -34,7 +35,8 @@ const Resume = () => {
                 location: "Australia",
                 description: [
                     "Develop Azure-based telemetry pipelines and curated time-series data for engineering monitoring.",
-                    "Build automated, parameter-driven Power BI reports and dashboards; support data quality and historical recovery.",
+                    "Build Power BI dashboards and automate reporting. Support data quality checks and historical data recovery.",
+                    "Group rainfall and instrument charts together in consistent A4 reports. Site and date filters let engineers compare trends over the same period.",
                     "Integrate data loggers, cameras and remote monitoring systems; collaborate with engineers and clients.",
                     "Co-authored an ANCOLD 2026 conference paper on resilient digital monitoring architectures."
                 ]
@@ -167,6 +169,16 @@ const Resume = () => {
                             </div>
                         </section>
 
+                        <section className="break-inside-avoid">
+                            <h3 className="text-xl font-bold text-slate-800 uppercase border-b border-gray-300 mb-3 pb-1">Selected project</h3>
+                            <h4 className="text-base font-bold text-gray-800">
+                                <a href="https://wijith.com/#design" className="underline underline-offset-2">Portfolio and AI guide</a>
+                            </h4>
+                            <p className="text-sm text-gray-700 leading-relaxed mt-1">
+                                Designed a responsive Next.js chat interface with two entry points. Recruiters can paste role requirements to compare them with my experience. Other visitors can explore suggested questions or go straight to case studies and my résumé.
+                            </p>
+                        </section>
+
                         <section>
                             <h3 className="text-xl font-bold text-slate-800 uppercase border-b border-gray-300 mb-3 pb-1">Publication</h3>
                             <p className="text-sm font-semibold">Resilient Digital Architectures for Tailings Dam Monitoring and Risk Management</p>
@@ -221,6 +233,15 @@ const Resume = () => {
                                 <h4 className="text-sm font-bold text-purple-900 mb-2 uppercase">Frameworks &amp; APIs</h4>
                                 <div className="flex flex-wrap gap-2">
                                     {resumeData.skills.frameworks.map(skill => (
+                                        <span key={skill} className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-md font-medium">{skill}</span>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div className="mb-4 break-inside-avoid">
+                                <h4 className="text-sm font-bold text-purple-900 mb-2 uppercase">UI/UX design</h4>
+                                <div className="flex flex-wrap gap-2">
+                                    {resumeData.skills.design.map(skill => (
                                         <span key={skill} className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-md font-medium">{skill}</span>
                                     ))}
                                 </div>
