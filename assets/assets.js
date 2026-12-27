@@ -249,9 +249,9 @@ export const recoData = [
 ];
 
 export const infoList = [
-    { icon: assets.code_icon, iconDark: assets.code_icon_dark, title: 'Languages', description: 'Java, Python, SQL, JavaScript, C++, R, Shell, HTML and CSS' },
-    { icon: assets.edu_icon, iconDark: assets.edu_icon_dark, title: 'Education', description: 'Master of Data Science and BSc in Computer Science and Mathematics' },
-    { icon: assets.project_icon, iconDark: assets.project_icon_dark, title: 'Technical Skills', description: 'Azure data pipelines, SQL, Power BI, telemetry, IoT, APIs, software engineering and data science' }
+    { icon: assets.code_icon, iconDark: assets.code_icon_dark, title: 'Data & software', description: 'I build telemetry pipelines, APIs and reports with Azure, SQL and Python. My software background includes Java and JavaScript.' },
+    { icon: assets.edu_icon, iconDark: assets.edu_icon_dark, title: 'AI & machine learning', description: 'I taught neural networks and machine learning at Flinders University. This site’s AI guide shows how I use a language model to answer questions about my work.' },
+    { icon: assets.project_icon, iconDark: assets.project_icon_dark, title: 'Digital marketing', description: 'Running a business and managing a Facebook community taught me to tailor content to an audience and use engagement data to decide what to share next.' }
 ];
 
 export const toolsData = [

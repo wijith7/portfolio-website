@@ -6,6 +6,8 @@ import { ArrowUp, ArrowUpRight, BriefcaseBusiness, RotateCcw, Sparkles, X } from
 const examples = [
   ['How has Wijith used Azure?', 'At Entura, Wijith works on telemetry pipelines using Azure Data Factory and Azure SQL. He also builds parameter-driven Power BI reports so engineers can review readings across monitoring locations.'],
   ['What has he done in the field?', 'Wijith has worked with data loggers, cameras and cabling at tailings dams. That hands-on experience helps him investigate gaps in monitoring data across equipment, communications and software.'],
+  ['What’s his AI background?', 'Wijith taught neural networks and machine learning to undergraduate and postgraduate students at Flinders University. For a practical example, this portfolio uses an OpenAI language model to compare role requirements with evidence from his profile.'],
+  ['How does marketing help him consult?', 'Wijith ran his own business and managed a Facebook community. Social media marketing taught him to consider who needs the information and how they respond to it. In consulting, he uses that approach to decide which trends an engineer should see first.'],
   ['What about GIS and cybersecurity?', 'Wijith studied ArcGIS and cybersecurity during his Master of Data Science at Flinders University. His engineering work includes spatial and environmental data. Ask him directly about specific survey workflows or security responsibilities.']
 ]
 
@@ -84,8 +86,8 @@ export default function ChatWindow({ onClose }) {
             <BriefcaseBusiness size={17} />{compare ? 'Switch to a general question' : 'Compare role requirements'}
           </button>
           {compare ? <p>Paste the key requirements below. You’ll get examples of relevant work, related coursework and questions to follow up on.</p> :
-            <div className="space-y-2">{examples.map(([question, answer]) =>
-              <button type="button" key={question} className="flex w-full items-center justify-between rounded-xl border border-zinc-500/25 p-3 text-left hover:border-violet-500"
+            <div className="space-y-1">{examples.map(([question, answer]) =>
+              <button type="button" key={question} className="flex w-full items-center justify-between rounded-xl border border-zinc-500/25 px-3 py-2 text-left hover:border-violet-500"
                 onClick={() => {
                   setError('')
                   setMessages([{ role: 'user', content: question }, { role: 'assistant', content: answer }])

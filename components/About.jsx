@@ -58,7 +58,7 @@ const About = ({ isDarkMode }) => {
             I work with the equipment that records data and the software that makes it useful. When a reading goes missing, I can follow its path from a field logger through the network to a cloud pipeline and an engineering report.
           </p>
           <p className="mb-8 font-Ovo leading-relaxed">
-            Running my own business and working in digital marketing taught me to ask what a customer needs to decide before I design a solution. In consulting, that question guides which trends I show, how I label them and what an engineer sees first.
+            I bring a question from social media marketing into consulting. What does the person looking at this need to do next? For an engineer reviewing monitoring data, that might mean making a gap in the readings as easy to spot as a change in the trend.
           </p>
 
           {/* Information Cards */}

@@ -19,10 +19,10 @@ const Resume = () => {
             linkedin: "linkedin.com/in/wijith7/",
             portfolio: "www.wijith.com",
         },
-        summary: "Data and software engineer with enterprise software experience and a Master of Data Science from Flinders University. Contributes to digital monitoring across water, renewable energy, mining and environmental infrastructure, combining cloud data pipelines, telemetry, reporting, field instrumentation and client-focused engineering.",
+        summary: "Data and software engineer with a Master of Data Science from Flinders University. Builds telemetry pipelines and reports for water, renewable energy and mining projects. Taught neural networks and machine learning at Flinders. Brings experience in business ownership, digital marketing and social media analytics to client consulting.",
         skills: {
             languages: ["Java", "Python", "SQL", "JavaScript", "R", "C++", "Ballerina"],
-            frameworks: ["Spring Boot", "React.js", "Next.js", "Node.js"],
+            frameworks: ["Spring Boot", "React.js", "Next.js", "Node.js", "Vercel AI SDK", "OpenAI API"],
             cloudData: ["Azure Data Factory", "Azure SQL", "Event Hubs", "Azure Functions", "Power BI", "Report Builder", "Telemetry", "LoggerNet", "PI Vision", "APIs", "Apache Kafka"],
             devOps: ["CI/CD", "Git/GitHub", "Jenkins", "Docker", "Jira", "Agile/Scrum"]
         },
@@ -45,7 +45,7 @@ const Resume = () => {
                 period: "Jul – Sep 2025",
                 location: "Adelaide, Australia",
                 description: [
-                    "Taught Neural Networks and Machine Learning subjects to undergraduate and postgraduate students.",
+                    "Taught undergraduate and postgraduate students core AI concepts through neural networks and machine learning.",
                     "Assisted in research projects and provided mentorship on complex data science topics."
                 ]
             },
@@ -218,7 +218,7 @@ const Resume = () => {
                             </div>
 
                             <div className="mb-4">
-                                <h4 className="text-sm font-bold text-purple-900 mb-2 uppercase">Frameworks</h4>
+                                <h4 className="text-sm font-bold text-purple-900 mb-2 uppercase">Frameworks &amp; APIs</h4>
                                 <div className="flex flex-wrap gap-2">
                                     {resumeData.skills.frameworks.map(skill => (
                                         <span key={skill} className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-md font-medium">{skill}</span>
