@@ -3,12 +3,15 @@
   --dot: 7px;
   --length: 0;
   --travel: 0%;
-  --arrow: 1;
+  --arrow: 0;
   position: fixed;
   z-index: -1;
   left: 3.3vw;
-  top: 43%;
-  height: clamp(108px, 22vh, 11rem);
+  top: 52%;
+  transform: translateY(-50%);
+  height: min(58svh, 32rem);
+  display: flex;
+  flex-direction: column;
   width: 2px;
   color: inherit;
   opacity: .78;
@@ -16,12 +19,20 @@
   user-select: none;
 }
 
+.step {
+  position: relative;
+  flex: 1 1 0;
+  --visible: 0;
+}
+
+.step:first-child { --visible: 1; --arrow: 1; }
+.step:last-child { flex: 0 0 0; }
+
 .connection {
   position: absolute;
-  top: calc(var(--start, 0%) + var(--size) / 2);
+  top: calc(var(--size) / 2);
   width: 100%;
   height: calc(100% - var(--size));
-  opacity: var(--wire, 1);
 }
 
 .wire {
@@ -61,16 +72,14 @@
   border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
   border-radius: 50%;
   color: color-mix(in srgb, currentColor 72%, transparent);
-  opacity: 0;
+  opacity: var(--visible);
 }
-
-.node[data-stage="0"] { opacity: 1; }
 
 .rail svg { width: 65%; height: 65%; }
 
 .arrow {
-  top: var(--arrow-offset, 0%);
-  transform: translate(-50%, 50%);
+  top: 0;
+  transform: translate(-50%, 36%);
   opacity: calc(.7 * var(--arrow));
 }
 
@@ -88,6 +97,10 @@
 
 @media (max-width: 639px) {
   .rail { --size: 22px; --dot: 5px; left: 12px; width: 1px; }
+}
+
+@media (max-height: 550px) {
+  .rail { --size: min(7svh, 24px); --dot: 4px; top: 59%; height: 51svh; }
 }
 
 @media (prefers-reduced-motion: reduce), print {

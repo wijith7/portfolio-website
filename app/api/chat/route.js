@@ -23,6 +23,7 @@ const profile = {
     'Flinders University, Casual Academic, July–September 2025. Taught neural networks and machine learning.',
     'WSO2, Software Engineer, June 2018–February 2020. Java authentication integration, React and Ballerina applications for API Manager.',
     'Business ownership, digital marketing and social media marketing. Managed a Facebook community and reviewed audience engagement. Applies audience awareness to client discussions and dashboard design. Completed Google Digital Garage Fundamentals of Digital Marketing.',
+    'Applied UI/UX design: grouped instrument and rainfall charts with site and date selection in Power BI reports, consistent A4 layouts across sites. Portfolio design includes suggested chat questions, role comparison, direct résumé links and reduced-motion support for the scrolling trail.',
     'Personal portfolio project: integrated an OpenAI language model with a Next.js chat interface to answer profile questions and compare role requirements using portfolio evidence. This is AI application development. His foundation in machine learning and neural networks includes university teaching.'
   ],
   publication: 'ANCOLD 2026 paper co-author on resilient digital architectures for tailings dam monitoring and risk management.',

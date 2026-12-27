@@ -30,28 +30,18 @@ export default function ReadingTrail() {
       const range = document.documentElement.scrollHeight - window.innerHeight
       const progress = range <= 0 ? 1 : clamp(window.scrollY / Math.max(1, range - 1))
       const position = progress * (nodes.length - 1)
-      const current = Math.min(Math.floor(position), nodes.length - 2)
-      const phase = position - current
-      // Draw the connection ahead of the reading, then fade it into the next device.
-      const draw = clamp(phase / 0.38)
-      const travel = clamp((phase - 0.04) / 0.62)
-      const reveal = clamp((phase - 0.36) / 0.12)
-      const glow = clamp(travel / 0.08) * clamp((1 - travel) / 0.08)
-      const lift = clamp((phase - 0.7) / 0.3)
-      const fade = clamp((lift - 0.1) / 0.65)
-
+      // Each device retains its own completed segment as the reading moves on.
       nodes.forEach((node, index) => {
-        const offset = index - current
-        node.style.opacity = offset === 0 ? 1 - fade : offset === 1 ? reveal : 0
-        node.style.top = ((offset - lift) * 100) + '%'
+        const phase = clamp(position - index)
+        const travel = clamp((phase - 0.06) / 0.88)
+        const reveal = index === 0 ? 1 : clamp((position - index + 0.27) / 0.16)
+        node.style.setProperty('--visible', reveal)
+        if (index === nodes.length - 1) return
+        node.style.setProperty('--length', clamp(phase / 0.76))
+        node.style.setProperty('--travel', (travel * 100) + '%')
+        node.style.setProperty('--glow', clamp(travel / 0.08) * clamp((1 - travel) / 0.08))
+        node.style.setProperty('--arrow', reveal * clamp(1 - phase / 0.09))
       })
-      track.style.setProperty('--length', draw)
-      track.style.setProperty('--start', (-lift * 100) + '%')
-      track.style.setProperty('--wire', 1 - fade)
-      track.style.setProperty('--travel', (travel * 100) + '%')
-      track.style.setProperty('--glow', glow)
-      track.style.setProperty('--arrow-offset', (lift > 0 ? (1 - lift) * 100 : 0) + '%')
-      track.style.setProperty('--arrow', clamp(1 - phase / 0.08) + (current < nodes.length - 2 ? lift : 0))
     }
 
     function schedule() {
@@ -75,16 +65,18 @@ export default function ReadingTrail() {
 
   return (
     <div ref={rail} className={styles.rail} aria-hidden="true">
-      <div className={styles.connection}>
-        <div className={styles.wire} />
-        <span className={styles.packet} />
-      </div>
       {stages.map((Icon, index) => (
-        <span key={index} className={styles.node} data-stage={index}>
-          <Icon />
-        </span>
+        <div key={index} data-stage={index} className={styles.step}>
+          <span className={styles.node}><Icon /></span>
+          {index < stages.length - 1 && <>
+            <div className={styles.connection}>
+              <div className={styles.wire} />
+              <span className={styles.packet} />
+            </div>
+            <span className={styles.arrow}><ArrowDown /></span>
+          </>}
+        </div>
       ))}
-      <span className={styles.arrow}><ArrowDown /></span>
     </div>
   )
 }

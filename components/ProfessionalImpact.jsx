@@ -28,6 +28,19 @@ export default function ProfessionalImpact() {
         <p className="text-xs leading-relaxed border-t border-gray-300 dark:border-white/20 pt-3 mt-4">{item.tools}</p>
       </article>)}
     </div>
+    <article id="design" className="scroll-mt-28 max-w-4xl mx-auto mt-10 border-t border-zinc-500/20 pt-7">
+      <h3 className="font-Ovo text-2xl sm:text-3xl">How I apply UI/UX design</h3>
+      <div className="grid gap-6 sm:grid-cols-2 mt-5 text-sm leading-relaxed text-gray-600 dark:text-white/80">
+        <div>
+          <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Engineering reports</h4>
+          <p>When an instrument reading changes, an engineer may want to check what happened to rainfall over the same period. In Power BI, I place those charts together and let readers choose the site and date range. I keep the layout consistent across sites and format the report for A4 printing.</p>
+        </div>
+        <div>
+          <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Portfolio and AI guide</h4>
+          <p>I designed the chat around two ways visitors explore my work. A recruiter can paste role requirements, while someone curious about fieldwork can start with a suggested question. I keep the résumé and case studies one click away and hide the animated trail for visitors who prefer reduced motion.</p>
+        </div>
+      </div>
+    </article>
   </section>
 }
 

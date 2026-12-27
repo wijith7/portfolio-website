@@ -58,7 +58,7 @@ const About = ({ isDarkMode }) => {
             I work with the equipment that records data and the software that makes it useful. When a reading goes missing, I can follow its path from a field logger through the network to a cloud pipeline and an engineering report.
           </p>
           <p className="mb-8 font-Ovo leading-relaxed">
-            I bring a question from social media marketing into consulting. What does the person looking at this need to do next? For an engineer reviewing monitoring data, that might mean making a gap in the readings as easy to spot as a change in the trend.
+            Social media marketing taught me to start with the audience. I use the same approach in consulting and <a href="#design" className="underline underline-offset-4">UI/UX design</a>. When engineers review a dashboard, they need to see where readings are missing as easily as they can see a change in the trend.
           </p>
 
           {/* Information Cards */}
