@@ -79,7 +79,9 @@ const Resume = () => {
         certifications: [
             "Australian Computer Society Membership",
             "Google Data Analytics Professional Certificate (2024)",
-            "Fundamentals of Digital Marketing - Google Digital Garage"
+            "Fundamentals of Digital Marketing - Google Digital Garage",
+            "Campbell Scientific data logger training (2026)",
+            "ANCOLD 2026 conference attendance"
         ]
     };
 
@@ -121,7 +123,7 @@ const Resume = () => {
                         </p>
                         <p className="flex items-center gap-2"><a href="https://wijith.com" className="hover:text-purple-700">{resumeData.contact.portfolio}</a></p>
                         <p className="flex items-center gap-2">
-                            <a href={`https://${resumeData.contact.linkedin}`} target="_blank" className="hover:text-purple-700 max-w-[200px] truncate">{resumeData.contact.linkedin}</a>
+                            <a href={`https://${resumeData.contact.linkedin}`} target="_blank" rel="noopener noreferrer" className="hover:text-purple-700 break-all">{resumeData.contact.linkedin}</a>
                             <span className="text-purple-700">💼</span>
                         </p>
                     </div>
@@ -254,6 +256,7 @@ const Resume = () => {
                                 <strong>Best Revenue App Award (2021)</strong> - Dialog Axiata. Recognised for leading the team that delivered the award-winning application.
                             </p>
                             <p className="text-xs mt-2">Chancellor’s Commendation · Best Project Award finalist · Golden Key invitation (Flinders University).</p>
+                            <p className="text-xs mt-2">Entura All About Our Customer award category — team nomination.</p>
                         </section>
 
                     </div>

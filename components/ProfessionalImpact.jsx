@@ -40,6 +40,7 @@ export function Publication() {
       <h3 className="font-Ovo text-2xl my-3">Resilient Digital Architectures for Tailings Dam Monitoring and Risk Management</h3>
       <p className="text-sm leading-relaxed text-gray-600 dark:text-white/80">Contributed to industry research exploring resilient digital monitoring architectures and the integration of monitoring information to support engineering decisions and risk management.</p>
       <a href="https://entura.com.au/ancold2026/" target="_blank" rel="noopener noreferrer" className="inline-block mt-4 underline underline-offset-4">View conference contribution</a>
+      <p className="text-sm mt-4 text-gray-600 dark:text-white/80">Professional development: ANCOLD 2026 conference attendance and Campbell Scientific data logger training (2026).</p>
     </article>
   </section>
 }

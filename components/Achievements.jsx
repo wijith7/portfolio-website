@@ -89,6 +89,10 @@ const Achievements = () => {
           ))
         )}
       </motion.div>
+      <article className="max-w-3xl mx-auto border border-gray-200 dark:border-white/20 rounded-xl p-6">
+        <h3 className="font-Ovo text-xl mb-2">Customer-focused engineering · Team recognition</h3>
+        <p className="text-sm text-gray-600 dark:text-white/80 leading-relaxed">Team nomination in Entura’s All About Our Customer awards category, recognising client service and collaborative delivery.</p>
+      </article>
     </motion.div>
   )
 }

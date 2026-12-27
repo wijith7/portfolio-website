@@ -14,7 +14,6 @@ export const metadata = {
   title: "Wijith Pathiranage | Data & Software Engineer",
   description: "Wijith Pathiranage, Data & Software Engineer in Adelaide, Australia. Digital engineering, cloud data platforms, telemetry, industrial monitoring and analytics.",
   metadataBase: new URL('https://wijith.com'),
-  alternates: { canonical: "/" },
   keywords: ["Software Engineer", "Data Analyst", "Data Engineer", "Australia", "Portfolio", "Wijith Pathiranage", "React", "Next.js"],
   authors: [{ name: "Wijith Pathiranage" }],
   creator: "Wijith Pathiranage",
