@@ -214,6 +214,7 @@ export const workData = [
 ]
 
 export const serviceData = [
+    { icon: assets.research, title: 'ANCOLD 2026 – Conference Paper Co-author', description: 'Co-authored research on resilient digital architectures for tailings dam monitoring and risk management.', link: 'https://entura.com.au/ancold2026/' },
     {
         icon: assets.research, title: 'Best Project Award - Finalist', description: 'Recognized among the top 3 finalists for my outstanding research project in Mathematics & Data Science at Flinders University.',
         link: 'https://medium.com/@wijithpathiranage/becoming-a-top-3-finalist-in-my-masters-research-project-a-journey-of-growth-and-excellence-06928829deae'
@@ -232,7 +233,7 @@ export const serviceData = [
     },
     {
         icon: assets.revenue, title: 'Entura Awards - All About Our Customer', description: 'Team nomination for the "All About Our Customer" category at the Entura Awards, recognizing excellence in client service and delivery.',
-        link: '/Entura Awords All about our customer awards nomination for the BHP team.jpeg'
+        link: '#experience'
     },
 ]
 
@@ -255,7 +256,7 @@ export const recoData = [
 export const infoList = [
     { icon: assets.code_icon, iconDark: assets.code_icon_dark, title: 'Languages', description: 'Java, Python, C++, R, Shell, HTML, CSS, JavaScript, React Js, Next Js' },
     { icon: assets.edu_icon, iconDark: assets.edu_icon_dark, title: 'Education', description: 'Masters in Data Science, Bsc Special in Computer Science (Pure Mathematics, Applied Mathematics)' },
-    { icon: assets.project_icon, iconDark: assets.project_icon_dark, title: 'Techinical Skills', description: 'Agile software development, Database Management, Data Science, Front-End Development, Back-End Development, Data Engineering, Data Analysis ' }
+    { icon: assets.project_icon, iconDark: assets.project_icon_dark, title: 'Technical Skills', description: 'Azure data platforms, SQL, Power BI, telemetry, APIs, automation, software engineering and analytics' }
 ];
 
 export const toolsData = [
@@ -270,7 +271,7 @@ export const certificationsData = [
         date: '2023-2024',
         credentialUrl: '#',
         badgeImage: '/Master of Data Science .png',
-        description: 'Master\'s degree in Data Science with focus on advanced analytics, machine learning, and data engineering'
+        description: 'Master\'s degree in Data Science (Distinction) with focus on advanced analytics, machine learning, and data engineering'
     },
     {
         title: 'Bachelor of Science (BSc) - Mathematics & Computer Science',

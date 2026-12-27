@@ -59,7 +59,9 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
             <span className='font-Ovo cursor-pointer'>Portfolio</span>
             <ul className='absolute left-0 top-full pt-2 hidden group-hover:block transition-all duration-300 w-48'>
               <div className='bg-white dark:bg-darkHover shadow-lg rounded-lg py-2 border dark:border-white/10'>
-                <li><a className='block px-4 py-2 hover:bg-gray-100 dark:hover:bg-darkTheme font-Ovo' href="#work">My work</a></li>
+                <li><a className='block px-4 py-2 hover:bg-gray-100 dark:hover:bg-darkTheme font-Ovo' href="#impact">Professional impact</a></li>
+                <li><a className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-darkTheme font-Ovo" href="#publications">Publications</a></li>
+                <li><a className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-darkTheme font-Ovo" href="#work">My work</a></li>
                 <li><a className='block px-4 py-2 hover:bg-gray-100 dark:hover:bg-darkTheme font-Ovo' href="#gallery">Gallery</a></li>
               </div>
             </ul>
@@ -98,6 +100,9 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
           <li><a className='font-Ovo' onClick={closeMenu} href="#experience">Experience</a></li>
           <li><a className='font-Ovo' onClick={closeMenu} href="#achievements">Achievements</a></li>
           <li><a className='font-Ovo' onClick={closeMenu} href="#work">My work</a></li>
+          <li><a className="font-Ovo" onClick={closeMenu} href="#impact">Professional impact</a></li>
+          <li><a className="font-Ovo" onClick={closeMenu} href="#publications">Publications</a></li>
+          <li><a className="font-Ovo" onClick={closeMenu} href="/resume">Résumé</a></li>
           <li><a className='font-Ovo' onClick={closeMenu} href="#certifications">Certifications</a></li>
           <li><a className='font-Ovo' onClick={closeMenu} href="#gallery">Gallery</a></li>
           <li><a className='font-Ovo' onClick={closeMenu} href="#contact">Contact me</a></li>

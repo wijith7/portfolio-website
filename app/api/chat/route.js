@@ -17,8 +17,8 @@ export async function POST(req) {
     const portfolioContext = JSON.stringify({
         profile: {
             name: "Wijith Pathiranage",
-            roles: ["Software Engineer", "Data Analyst", "Data Engineer"],
-            bio: "Software Engineer and Data Analyst based in Australia with expertise in Data Engineering, Full Stack Development, and Data Science.",
+            roles: ["Data & Software Engineer", "Graduate Data Engineer at Entura"],
+            bio: "Adelaide-based data and software engineer contributing to digital monitoring, cloud telemetry pipelines, engineering reporting and field instrumentation integration. Previous enterprise software experience at WSO2 and university teaching at Flinders.",
             education: "Masters in Data Science (Flinders University), BSc in Computer Science & Math.",
             resume_link: "/resume"
         },

@@ -11,19 +11,19 @@ const ovo = Ovo({
 });
 
 export const metadata = {
-  title: "Wijith Pathiranage | Software Engineer & Data Analyst",
-  description: "Portfolio of Wijith Pathiranage, a Software Engineer and Data Analyst based in Australia with expertise in Data Engineering, Full Stack Development, and Data Science.",
-  metadataBase: new URL('https://wijith7.github.io/portfolio'),
-  keywords: ["Software Engineer", "Data Analyst", "Data Engineer", "Australia", "Portfolio", "Wijith Pathiranage", "React", "Next.js"],
+  title: "Wijith Pathiranage | Data & Software Engineer",
+  description: "Wijith Pathiranage, Data & Software Engineer in Adelaide, Australia. Digital engineering, Azure data platforms, IoT, telemetry and engineering analytics.",
+  metadataBase: new URL('https://wijith.com'),
+  keywords: ["Software Engineer", "Data Analyst", "Data Engineer", "Australia", "Portfolio", "Wijith Pathiranage", "Digital Engineering", "Azure", "IoT", "Telemetry", "Adelaide", "Industrial Data Engineering"],
   authors: [{ name: "Wijith Pathiranage" }],
   creator: "Wijith Pathiranage",
   publisher: "Wijith Pathiranage",
   openGraph: {
-    title: "Wijith Pathiranage | Software Engineer & Data Analyst",
-    description: "Explore the portfolio of Wijith Pathiranage, showcasing projects in Software Engineering, Data Science, and Data Engineering.",
-    url: 'https://wijith7.github.io/portfolio',
+    title: "Wijith Pathiranage | Data & Software Engineer",
+    description: "Explore digital engineering projects, industry research and professional achievements by Wijith Pathiranage.",
+    url: 'https://wijith.com',
     siteName: 'Wijith Pathiranage Portfolio',
-    locale: 'en_US',
+    locale: 'en_AU',
     type: 'website',
     images: [
       {
@@ -36,8 +36,8 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Wijith Pathiranage | Software Engineer & Data Analyst",
-    description: "Software Engineer and Data Analyst based in Australia.",
+    title: "Wijith Pathiranage | Data & Software Engineer",
+    description: "Data and software engineering for real-world infrastructure.",
     images: ['/profile-img.png'],
   },
   robots: {
