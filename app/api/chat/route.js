@@ -17,8 +17,8 @@ export async function POST(req) {
     const portfolioContext = JSON.stringify({
         profile: {
             name: "Wijith Pathiranage",
-            roles: ["Software Engineer", "Data Analyst", "Data Engineer"],
-            bio: "Software Engineer and Data Analyst based in Australia with expertise in Data Engineering, Full Stack Development, and Data Science.",
+            roles: ["Data & Software Engineer", "Graduate Data Engineer at Entura"],
+            bio: "Data & Software Engineer based in Adelaide, working across cloud data platforms, telemetry, industrial monitoring and engineering reporting. ANCOLD 2026 conference paper co-author.",
             education: "Masters in Data Science (Flinders University), BSc in Computer Science & Math.",
             resume_link: "/resume"
         },
@@ -50,7 +50,7 @@ export async function POST(req) {
     **NAVIGATION COMMANDS:**
     - If the user wants to see a section (e.g. "Show me projects" or "Go to contact"), you MUST include a special command in your response.
     - Format: [[SCROLL: section_name]]
-    - Valid Sections: top, about, services, work, contact
+    - Valid Sections: top, about, experience, impact, publications, achievements, work, contact
     - Example: "Sure! I'll take you to the projects section. [[SCROLL: work]]"
     
     Crucial:

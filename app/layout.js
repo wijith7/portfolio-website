@@ -11,19 +11,20 @@ const ovo = Ovo({
 });
 
 export const metadata = {
-  title: "Wijith Pathiranage | Software Engineer & Data Analyst",
-  description: "Portfolio of Wijith Pathiranage, a Software Engineer and Data Analyst based in Australia with expertise in Data Engineering, Full Stack Development, and Data Science.",
-  metadataBase: new URL('https://wijith7.github.io/portfolio'),
+  title: "Wijith Pathiranage | Data & Software Engineer",
+  description: "Wijith Pathiranage, Data & Software Engineer in Adelaide, Australia. Digital engineering, cloud data platforms, telemetry, industrial monitoring and analytics.",
+  metadataBase: new URL('https://wijith.com'),
+  alternates: { canonical: "/" },
   keywords: ["Software Engineer", "Data Analyst", "Data Engineer", "Australia", "Portfolio", "Wijith Pathiranage", "React", "Next.js"],
   authors: [{ name: "Wijith Pathiranage" }],
   creator: "Wijith Pathiranage",
   publisher: "Wijith Pathiranage",
   openGraph: {
-    title: "Wijith Pathiranage | Software Engineer & Data Analyst",
-    description: "Explore the portfolio of Wijith Pathiranage, showcasing projects in Software Engineering, Data Science, and Data Engineering.",
-    url: 'https://wijith7.github.io/portfolio',
+    title: "Wijith Pathiranage | Data & Software Engineer",
+    description: "Connecting field instrumentation, cloud data platforms and software to support engineering decisions.",
+    url: 'https://wijith.com',
     siteName: 'Wijith Pathiranage Portfolio',
-    locale: 'en_US',
+    locale: 'en_AU',
     type: 'website',
     images: [
       {
@@ -36,8 +37,8 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Wijith Pathiranage | Software Engineer & Data Analyst",
-    description: "Software Engineer and Data Analyst based in Australia.",
+    title: "Wijith Pathiranage | Data & Software Engineer",
+    description: "Data & Software Engineer based in Adelaide, Australia.",
     images: ['/profile-img.png'],
   },
   robots: {

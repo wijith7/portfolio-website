@@ -11,6 +11,7 @@ import { useEffect, useState } from "react";
 import Recommendations from "@/components/Recommendations";
 import Certifications from "@/components/Certifications";
 import Gallery from "@/components/Gallery";
+import ProfessionalImpact, { Highlights, Publication } from "@/components/ProfessionalImpact";
 
 export default function Home() {
 
@@ -43,12 +44,15 @@ export default function Home() {
     <>
       <Navbar isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />
       <Header isDarkMode={isDarkMode} />
+      <Highlights />
       <About isDarkMode={isDarkMode} />
       <Experience isDarkMode={isDarkMode} />
-      <Achievements isDarkMode={isDarkMode} />
+      <ProfessionalImpact />
+      <Publication />
       <Work isDarkMode={isDarkMode} />
-      <Certifications isDarkMode={isDarkMode} />
+      <Achievements isDarkMode={isDarkMode} />
       <Recommendations isDarkMode={isDarkMode} />
+      <Certifications isDarkMode={isDarkMode} />
       <Gallery isDarkMode={isDarkMode} />
       <Contact isDarkMode={isDarkMode} />
       <Footer isDarkMode={isDarkMode} />

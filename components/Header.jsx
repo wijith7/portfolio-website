@@ -31,7 +31,7 @@ const Header = () => {
         transition={{ duration: 0.8, delay: 0.5 }}
 
         className='text-3xl sm:text-6xl lg:text-[66px] font-Ovo'>
-        Data Engineer with experience in software engineering and data analysis.
+        Data &amp; Software Engineer
       </motion.h1>
 
       <motion.p
@@ -40,10 +40,7 @@ const Header = () => {
         transition={{ duration: 0.6, delay: 0.7 }}
 
         className='max-w-2xl mx-auto font-Ovo'>
-        I am a Data Engineer with experience in software engineering and data analysis. With a strong foundation in
-        both fields, I bring a unique perspective to building scalable data solutions and robust software systems.
-        Based in Australia, I am passionate about leveraging technology and data to solve complex problems and
-        drive innovation.
+        Connecting field instrumentation, cloud data platforms and software to support better engineering decisions. Based in Adelaide, Australia, working across water, renewable energy and mining.
       </motion.p>
 
       <div className='flex flex-col sm:flex-row items-center gap-4 mt-4'>
@@ -53,9 +50,9 @@ const Header = () => {
           whileInView={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.6, delay: 1 }}
 
-          href="#contact"
+          href="#impact"
           className='px-10 py-3 border border-white rounded-full bg-black text-white flex items-center gap-2 dark:bg-transparent'
-        >contact me <Image src={assets.right_arrow_white} alt='' className='w-4' /> </motion.a>
+        >Explore my work <Image src={assets.right_arrow_white} alt='' className='w-4' /> </motion.a>
 
 
         <motion.a
@@ -64,7 +61,7 @@ const Header = () => {
           transition={{ duration: 0.6, delay: 1.2 }}
           href="/resume"
           className='px-10 py-3 border rounded-full border-gray-500 flex items-center gap-2 bg-white dark:text-black cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-100 transition-colors'
-        >my resume <Image src={assets.download_icon} alt='' className='w-4' /> </motion.a>
+        >View résumé <Image src={assets.download_icon} alt='' className='w-4' /> </motion.a>
       </div>
     </div>
   )

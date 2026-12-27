@@ -223,16 +223,12 @@ export const serviceData = [
         link: 'https://medium.com/@wijithpathiranage/recognized-for-excellence-vice-chancellors-commendation-for-outstanding-performance-5527ac2d1acb'
     },
     {
-        icon: assets.golden, title: 'Golden Key International Honour Society invitation', description: 'Golden Key International Honour Society invitation , representing top 15% student in Flinders University',
+        icon: assets.golden, title: 'Golden Key International Honour Society invitation', description: 'Invited to join Golden Key International Honour Society in recognition of academic achievement at Flinders University',
         link: 'https://medium.com/@wijithpathiranage/657fc840993b'
     },
     {
         icon: assets.revenue, title: 'Winner of Best Revenue Generating App Award', description: 'Recognized by Dialog Axiata in 2021 for creating the top-performing application in a competition driving exceptional revenue growth',
         link: 'https://medium.com/@wijithpathiranage/from-vision-to-victory-leading-my-team-to-create-the-best-revenue-generating-app-8de6879686a1'
-    },
-    {
-        icon: assets.revenue, title: 'Entura Awards - All About Our Customer', description: 'Team nomination for the "All About Our Customer" category at the Entura Awards, recognizing excellence in client service and delivery.',
-        link: '/Entura Awords All about our customer awards nomination for the BHP team.jpeg'
     },
 ]
 
@@ -255,7 +251,7 @@ export const recoData = [
 export const infoList = [
     { icon: assets.code_icon, iconDark: assets.code_icon_dark, title: 'Languages', description: 'Java, Python, C++, R, Shell, HTML, CSS, JavaScript, React Js, Next Js' },
     { icon: assets.edu_icon, iconDark: assets.edu_icon_dark, title: 'Education', description: 'Masters in Data Science, Bsc Special in Computer Science (Pure Mathematics, Applied Mathematics)' },
-    { icon: assets.project_icon, iconDark: assets.project_icon_dark, title: 'Techinical Skills', description: 'Agile software development, Database Management, Data Science, Front-End Development, Back-End Development, Data Engineering, Data Analysis ' }
+    { icon: assets.project_icon, iconDark: assets.project_icon_dark, title: 'Technical Skills', description: 'Azure data pipelines, SQL, Power BI, telemetry, IoT, APIs, software engineering and data science' }
 ];
 
 export const toolsData = [
