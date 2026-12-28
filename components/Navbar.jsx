@@ -59,7 +59,9 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
             <span className='font-Ovo cursor-pointer'>Portfolio</span>
             <ul className='absolute left-0 top-full pt-2 hidden group-hover:block transition-all duration-300 w-48'>
               <div className='bg-white dark:bg-darkHover shadow-lg rounded-lg py-2 border dark:border-white/10'>
-                <li><a className='block px-4 py-2 hover:bg-gray-100 dark:hover:bg-darkTheme font-Ovo' href="#work">My work</a></li>
+                <li><a className='block px-4 py-2 hover:bg-gray-100 dark:hover:bg-darkTheme font-Ovo' href="#impact">Professional impact</a></li>
+                <li><a className='block px-4 py-2 hover:bg-gray-100 dark:hover:bg-darkTheme font-Ovo' href="#publications">Publications</a></li>
+                <li><a className='block px-4 py-2 hover:bg-gray-100 dark:hover:bg-darkTheme font-Ovo' href="#work">Articles &amp; projects</a></li>
                 <li><a className='block px-4 py-2 hover:bg-gray-100 dark:hover:bg-darkTheme font-Ovo' href="#gallery">Gallery</a></li>
               </div>
             </ul>
@@ -86,7 +88,7 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
         {/* -----------------------mobile menu ---------------*/}
 
         <ul ref={sideMenuRef} className='flex md:hidden flex-col gap-4 py-20 px-10 fixed -right-64
-              top-0 bottom-0 w-64 z-50 h-screen bg-rose-50 transition duration-500 dark:bg-darkHover dark:text-white'>
+              top-0 bottom-0 w-64 z-50 h-screen overflow-y-auto bg-rose-50 transition duration-500 dark:bg-darkHover dark:text-white'>
 
           <div className='absolute right-6 top-6' onClick={closeMenu}>
             <Image src={isDarkMode ? assets.close_white : assets.close_black} alt='' className='w-5
@@ -97,7 +99,10 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
           <li><a className='font-Ovo' onClick={closeMenu} href="#about">About me</a></li>
           <li><a className='font-Ovo' onClick={closeMenu} href="#experience">Experience</a></li>
           <li><a className='font-Ovo' onClick={closeMenu} href="#achievements">Achievements</a></li>
-          <li><a className='font-Ovo' onClick={closeMenu} href="#work">My work</a></li>
+          <li><a className='font-Ovo' onClick={closeMenu} href="#impact">Professional impact</a></li>
+          <li><a className='font-Ovo' onClick={closeMenu} href="#publications">Publications</a></li>
+          <li><a className='font-Ovo' onClick={closeMenu} href="#work">Articles &amp; projects</a></li>
+          <li><a className='font-Ovo' onClick={closeMenu} href="/resume">Résumé</a></li>
           <li><a className='font-Ovo' onClick={closeMenu} href="#certifications">Certifications</a></li>
           <li><a className='font-Ovo' onClick={closeMenu} href="#gallery">Gallery</a></li>
           <li><a className='font-Ovo' onClick={closeMenu} href="#contact">Contact me</a></li>

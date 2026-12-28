@@ -223,16 +223,12 @@ export const serviceData = [
         link: 'https://medium.com/@wijithpathiranage/recognized-for-excellence-vice-chancellors-commendation-for-outstanding-performance-5527ac2d1acb'
     },
     {
-        icon: assets.golden, title: 'Golden Key International Honour Society invitation', description: 'Golden Key International Honour Society invitation , representing top 15% student in Flinders University',
+        icon: assets.golden, title: 'Golden Key International Honour Society invitation', description: 'Invited to join Golden Key International Honour Society in recognition of academic achievement at Flinders University',
         link: 'https://medium.com/@wijithpathiranage/657fc840993b'
     },
     {
         icon: assets.revenue, title: 'Winner of Best Revenue Generating App Award', description: 'Recognized by Dialog Axiata in 2021 for creating the top-performing application in a competition driving exceptional revenue growth',
         link: 'https://medium.com/@wijithpathiranage/from-vision-to-victory-leading-my-team-to-create-the-best-revenue-generating-app-8de6879686a1'
-    },
-    {
-        icon: assets.revenue, title: 'Entura Awards - All About Our Customer', description: 'Team nomination for the "All About Our Customer" category at the Entura Awards, recognizing excellence in client service and delivery.',
-        link: '/Entura Awords All about our customer awards nomination for the BHP team.jpeg'
     },
 ]
 
@@ -253,9 +249,9 @@ export const recoData = [
 ];
 
 export const infoList = [
-    { icon: assets.code_icon, iconDark: assets.code_icon_dark, title: 'Languages', description: 'Java, Python, C++, R, Shell, HTML, CSS, JavaScript, React Js, Next Js' },
-    { icon: assets.edu_icon, iconDark: assets.edu_icon_dark, title: 'Education', description: 'Masters in Data Science, Bsc Special in Computer Science (Pure Mathematics, Applied Mathematics)' },
-    { icon: assets.project_icon, iconDark: assets.project_icon_dark, title: 'Techinical Skills', description: 'Agile software development, Database Management, Data Science, Front-End Development, Back-End Development, Data Engineering, Data Analysis ' }
+    { icon: assets.code_icon, iconDark: assets.code_icon_dark, title: 'Data & software', description: 'I build telemetry pipelines, APIs and reports with Azure, SQL and Python. My software background includes Java and JavaScript.' },
+    { icon: assets.edu_icon, iconDark: assets.edu_icon_dark, title: 'AI & machine learning', description: 'I taught neural networks and machine learning at Flinders University. This site’s AI guide shows how I use a language model to answer questions about my work.' },
+    { icon: assets.project_icon, iconDark: assets.project_icon_dark, title: 'Digital marketing', description: 'Running a business and managing a Facebook community taught me to tailor content to an audience and use engagement data to decide what to share next.' }
 ];
 
 export const toolsData = [
@@ -267,10 +263,10 @@ export const certificationsData = [
     {
         title: 'Master of Data Science',
         issuer: 'Flinders University',
-        date: '2023-2024',
+        date: '2024',
         credentialUrl: '#',
         badgeImage: '/Master of Data Science .png',
-        description: 'Master\'s degree in Data Science with focus on advanced analytics, machine learning, and data engineering'
+        description: 'Master\'s degree in Data Science with focus on analytics and machine learning, with coursework in ArcGIS and cybersecurity'
     },
     {
         title: 'Bachelor of Science (BSc) - Mathematics & Computer Science',

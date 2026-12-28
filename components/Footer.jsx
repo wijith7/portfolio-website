@@ -16,10 +16,10 @@ const Footer = ({isDarkMode}) => {
        </div>
 
     <div className='text-center sm:flex items-center justify-between border-t border-gray-400 mx-[10%] mt-12 py-6'>
-        <p>© 2025 wijith pathiranage. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Wijith Pathiranage. All rights reserved.</p>
         <ul className='flex items-center gap-10 justify-center mt-4 sm:mt-0'>
             <li><a target='_blank' href="https://github.com/wijith7">GitHub</a></li>
-            <li><a target='_blank' href="https://www.linkedin.com/in/wijith-pathiranage-5034ab106/">LinkedIn</a></li>
+            <li><a target='_blank' href="https://www.linkedin.com/in/wijith7/">LinkedIn</a></li>
         </ul>
     </div>
 

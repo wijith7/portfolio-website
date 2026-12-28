@@ -1,63 +1,56 @@
 'use client'
-import React, { useRef } from 'react'
-import Image from 'next/image'
-import { assets } from '@/assets/assets'
-
 const Resume = () => {
-    const resumeRef = useRef();
-
-    const handlePrint = () => {
-        window.print();
-    }
-
+    // Keep the typeset two-page PDF in public/ in sync with changes to this profile.
     const resumeData = {
         name: "Wijith Pathiranage",
-        title: "Data Engineer | Software Engineer",
+        title: "Data & Software Engineer",
         contact: {
-            phone: "+61 450 933 554",
             email: "wijith7@gmail.com",
-            location: "Marino, South Australia, 5049",
-            linkedin: "linkedin.com/in/wijith-pathiranage-5034ab106",
+            location: "Adelaide, South Australia",
+            linkedin: "linkedin.com/in/wijith7/",
             portfolio: "www.wijith.com",
         },
-        summary: "Full-stack developer with over 4 years of industry experience and a recently completed Master of Data Science from Flinders University. Proven ability to bridge software engineering and data analytics, with expertise in Java, Python, C++, React, Next.js, and Spring Boot. Skilled in developing scalable systems using Azure, Databricks, and Power BI. Passionate about leveraging technology to build robust data solutions.",
+        summary: "Data and software engineer with a Master of Data Science from Flinders University. Applies UI/UX design to monitoring dashboards and reports across water, renewable energy and mining. Taught neural networks and machine learning at Flinders. Draws on business ownership, digital marketing and social media analytics in client consulting.",
         skills: {
             languages: ["Java", "Python", "SQL", "JavaScript", "R", "C++", "Ballerina"],
-            frameworks: ["Spring Boot", "React.js", "Next.js", "Node.js"],
-            cloudData: ["Azure", "Databricks", "Power BI", "Microsoft Fabric", "Apache Kafka", "MySQL", "MongoDB"],
+            frameworks: ["Spring Boot", "React.js", "Next.js", "Node.js", "Vercel AI SDK", "OpenAI API"],
+            cloudData: ["Azure Data Factory", "Azure SQL", "Event Hubs", "Azure Functions", "Power BI", "Report Builder", "Telemetry", "LoggerNet", "PI Vision", "APIs", "Apache Kafka"],
+            design: ["Dashboard design", "Visual hierarchy", "Responsive layouts", "Interaction design"],
             devOps: ["CI/CD", "Git/GitHub", "Jenkins", "Docker", "Jira", "Agile/Scrum"]
         },
         experience: [
             {
                 company: "Entura",
                 role: "Graduate Data Engineer",
-                period: "Present",
+                period: "Sep 2025 – Present",
                 location: "Australia",
                 description: [
-                    "Developing scalable data solutions and pipelines for hydro-power and energy monitoring systems.",
-                    "Collaborating with cross-functional teams to integrate engineering data into actionable insights.",
-                    "Utilizing Azure and modern data stack technologies to optimize data workflows."
+                    "Develop Azure-based telemetry pipelines and curated time-series data for engineering monitoring.",
+                    "Build Power BI dashboards, automate reports, check data quality and recover historical readings.",
+                    "Group rainfall and instrument charts together in consistent A4 reports. Site and date filters let engineers compare trends over the same period.",
+                    "Work with engineers and clients to integrate loggers and cameras into remote monitoring systems.",
+                    "Co-authored an ANCOLD 2026 conference paper on resilient digital monitoring architectures."
                 ]
             },
             {
                 company: "Flinders University",
                 role: "Casual Academic",
-                period: "Past",
+                period: "Jul – Sep 2025",
                 location: "Adelaide, Australia",
                 description: [
-                    "Taught Neural Networks and Machine Learning subjects to undergraduate and postgraduate students.",
+                    "Taught neural networks and machine learning to undergraduate and postgraduate students.",
                     "Assisted in research projects and provided mentorship on complex data science topics."
                 ]
             },
             {
                 company: "WSO2",
                 role: "Software Engineer",
-                period: "2018 – 2020",
+                period: "Jun 2018 – Feb 2020",
                 location: "Sri Lanka",
                 description: [
                     "Developed web applications using ReactJS and Ballerina to showcase API Manager capabilities.",
                     "Engineered the CASQUE Authenticator using Java to enhance system security protocols.",
-                    " implemented 'Docs-as-Code' framework for Siddhi.io, reducing documentation errors by 30% and streamlining developer workflows.",
+                    "Implemented a Docs-as-Code framework for Siddhi.io to streamline developer documentation.",
                     "Contributed to open-source stream processing engines and real-time analytics tools."
                 ]
             }
@@ -67,21 +60,21 @@ const Resume = () => {
                 degree: "Master of Data Science (Research)",
                 institution: "Flinders University",
                 period: "2022 – 2024",
-                details: "GPA: 6.18/7.0. Chancellor's Letter of Commendation. Golden Key International Honour Society. Research focused on Hospital Emergency Department functionality."
+                details: "Graduated with Distinction. Studied ArcGIS and cybersecurity. Used graph analysis to investigate hospital emergency department operations."
             },
             {
                 degree: "Bachelor of Science (Special in Computer Science)",
                 institution: "Eastern University / Jaffna University",
                 period: "2012 – 2018",
-                details: "GPA: 3.08/4.0. Specialization in Pure Mathematics, Applied Mathematics, and Computer Science."
+                details: "GPA: 3.08/4.0. Specialisation in Pure Mathematics, Applied Mathematics, and Computer Science."
             }
         ],
         certifications: [
-            "Australian Computer Society Membership (2025)",
+            "Australian Computer Society Membership",
             "Google Data Analytics Professional Certificate (2024)",
-            "Microsoft Certified: Azure Fundamentals (Expected May 2025)",
             "Fundamentals of Digital Marketing - Google Digital Garage",
-            "Entura Awards Nomination: All About Our Customer Category"
+            "Campbell Scientific data logger training (2026)",
+            "ANCOLD 2026 conference attendance"
         ]
     };
 
@@ -89,20 +82,20 @@ const Resume = () => {
         <div className="min-h-screen bg-gray-100 py-10 dark:bg-gray-900 print:bg-white print:p-0">
             {/* Download Button (Hidden in Print) */}
             <div className="max-w-4xl mx-auto mb-6 flex justify-end print:hidden px-4">
-                <button
-                    onClick={handlePrint}
+                <a
+                    href="/Resume_Wijith_Pathiranage.pdf"
+                    download="Resume_Wijith_Pathiranage.pdf"
                     className="flex items-center gap-2 px-6 py-2.5 bg-darkHover text-white rounded-full hover:scale-105 transition-transform shadow-md"
                 >
-                    <span>Download PDF</span>
+                    <span>Download PDF · 2 A4 pages</span>
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                     </svg>
-                </button>
+                </a>
             </div>
 
             {/* Resume Page (A4 Aspect Ratio) */}
             <div
-                ref={resumeRef}
                 className="max-w-[210mm] mx-auto bg-white p-[10mm] md:p-[15mm] shadow-2xl rounded-sm text-gray-800 print:shadow-none print:max-w-full print:p-0 print:m-0"
                 style={{ minHeight: '297mm' }}
             >
@@ -121,12 +114,9 @@ const Resume = () => {
                             <a href={`mailto:${resumeData.contact.email}`} className="hover:text-purple-700">{resumeData.contact.email}</a>
                             <span className="text-purple-700">✉️</span>
                         </p>
+                        <p className="flex items-center gap-2"><a href="https://wijith.com" className="hover:text-purple-700">{resumeData.contact.portfolio}</a></p>
                         <p className="flex items-center gap-2">
-                            <span>{resumeData.contact.phone}</span>
-                            <span className="text-purple-700">📱</span>
-                        </p>
-                        <p className="flex items-center gap-2">
-                            <a href={`https://${resumeData.contact.linkedin}`} target="_blank" className="hover:text-purple-700 max-w-[200px] truncate">{resumeData.contact.linkedin}</a>
+                            <a href={`https://${resumeData.contact.linkedin}`} target="_blank" rel="noopener noreferrer" className="hover:text-purple-700 break-all">{resumeData.contact.linkedin}</a>
                             <span className="text-purple-700">💼</span>
                         </p>
                     </div>
@@ -144,7 +134,7 @@ const Resume = () => {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
 
                     {/* Left Column (Experience & Education) */}
-                    <div className="col-span-2 space-y-6">
+                    <div className="md:col-span-2 space-y-6">
 
                         {/* Experience */}
                         <section>
@@ -170,6 +160,22 @@ const Resume = () => {
                             </div>
                         </section>
 
+                        <section className="break-inside-avoid">
+                            <h3 className="text-xl font-bold text-slate-800 uppercase border-b border-gray-300 mb-3 pb-1">Selected project</h3>
+                            <h4 className="text-base font-bold text-gray-800">
+                                <a href="https://wijith.com/#design" className="underline underline-offset-2">Portfolio and AI guide</a>
+                            </h4>
+                            <p className="text-sm text-gray-700 leading-relaxed mt-1">
+                                Designed a responsive Next.js chat interface. Recruiters can compare role requirements with my experience. Visitors can explore suggested questions or go straight to case studies and my résumé.
+                            </p>
+                        </section>
+
+                        <section>
+                            <h3 className="text-xl font-bold text-slate-800 uppercase border-b border-gray-300 mb-3 pb-1">Publication</h3>
+                            <p className="text-sm font-semibold">Resilient Digital Architectures for Tailings Dam Monitoring and Risk Management</p>
+                            <p className="text-sm text-gray-600">ANCOLD 2026, Hobart · Co-author</p>
+                            <a href="https://entura.com.au/ancold2026/" className="text-sm underline">Conference contribution</a>
+                        </section>
                         {/* Education */}
                         <section>
                             <h3 className="text-xl font-bold text-slate-800 uppercase border-b border-gray-300 mb-4 pb-1">Education</h3>
@@ -215,9 +221,18 @@ const Resume = () => {
                             </div>
 
                             <div className="mb-4">
-                                <h4 className="text-sm font-bold text-purple-900 mb-2 uppercase">Frameworks</h4>
+                                <h4 className="text-sm font-bold text-purple-900 mb-2 uppercase">Frameworks &amp; APIs</h4>
                                 <div className="flex flex-wrap gap-2">
                                     {resumeData.skills.frameworks.map(skill => (
+                                        <span key={skill} className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-md font-medium">{skill}</span>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div className="mb-4 break-inside-avoid">
+                                <h4 className="text-sm font-bold text-purple-900 mb-2 uppercase">UI/UX design</h4>
+                                <div className="flex flex-wrap gap-2">
+                                    {resumeData.skills.design.map(skill => (
                                         <span key={skill} className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-md font-medium">{skill}</span>
                                     ))}
                                 </div>
@@ -235,7 +250,7 @@ const Resume = () => {
 
                         {/* Certifications */}
                         <section>
-                            <h3 className="text-xl font-bold text-slate-800 uppercase border-b border-gray-300 mb-4 pb-1">Certifications</h3>
+                            <h3 className="text-xl font-bold text-slate-800 uppercase border-b border-gray-300 mb-4 pb-1">Credentials &amp; membership</h3>
                             <ul className="space-y-3">
                                 {resumeData.certifications.map((cert, index) => (
                                     <li key={index} className="flex items-start gap-2 text-sm text-gray-700">
@@ -248,10 +263,12 @@ const Resume = () => {
 
                         {/* Awards Highlight */}
                         <section className="bg-purple-50 p-4 rounded-lg border border-purple-100">
-                            <h3 className="text-sm font-bold text-purple-900 uppercase mb-2">Key Achievement</h3>
+                            <h3 className="text-sm font-bold text-purple-900 uppercase mb-2">Recognition &amp; awards</h3>
                             <p className="text-xs text-gray-700 leading-relaxed">
-                                <strong>Best Revenue App Award (2021)</strong> - Dialog Axiata. Recognized for leading the team that delivered the highest performing application, driving reduced churn and increased user engagement.
+                                <strong>Best Revenue App Award (2021)</strong> - Dialog Axiata. Recognised for leading the team that delivered the award-winning application.
                             </p>
+                            <p className="text-xs mt-2">Chancellor’s Commendation · Best Project Award finalist · Golden Key invitation (Flinders University).</p>
+                            <p className="text-xs mt-2">Entura All About Our Customer award category — team nomination.</p>
                         </section>
 
                     </div>
