@@ -4,6 +4,71 @@ import Image from 'next/image'
 import { assets, infoList } from '@/assets/assets'
 import { motion } from "framer-motion"
 
+import {
+  Cable, Camera, ChartLine, Database, FileChartColumn, HardDrive,
+  Network, Radio, Settings2, SquareFunction, Terminal, Workflow
+} from 'lucide-react'
+
+const logos = {
+  'Azure Data Factory': assets.azure,
+  'Azure SQL': '/tools/azuresqldatabase.svg',
+  'Power BI': '/tools/powerbi.svg',
+  Jupyter: assets.jupyter,
+  Excel: assets.excel,
+  'OpenAI API': '/tools/openai.svg',
+  'Vercel AI SDK': '/tools/vercel.svg',
+  'Next.js': '/tools/nextjs.svg',
+  Python: '/tools/python.svg',
+  Java: '/tools/java.svg',
+  JavaScript: '/tools/javascript.svg',
+  'C++': '/tools/cplusplus.svg',
+  R: '/tools/r.svg',
+  HTML: '/tools/html5.svg',
+  CSS: '/tools/css3.svg',
+  'VS Code': assets.vscode,
+  'IntelliJ IDEA': assets.intellij,
+  Git: assets.git,
+  Jenkins: assets.jenkins,
+  'Node.js': assets.node,
+  Firebase: assets.firebase,
+  MongoDB: assets.mongodb,
+  MySQL: assets.mysql
+}
+
+const symbols = {
+  'Event Hubs': Radio,
+  'Azure Functions': SquareFunction,
+  'API Management': Network,
+  'Logic Apps': Workflow,
+  'Report Builder': FileChartColumn,
+  'PI Vision': ChartLine,
+  'Campbell Scientific data loggers': HardDrive,
+  LoggerNet: Cable,
+  'Device Configuration Utility': Settings2,
+  'network cameras': Camera,
+  SQL: Database,
+  Shell: Terminal
+}
+
+function Tool({ name }) {
+  const logo = logos[name]
+  const SymbolIcon = symbols[name]
+  return (
+    <li className="flex min-w-0 items-center gap-2 leading-5 text-zinc-700 dark:text-zinc-200">
+      {logo ? (
+        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white ring-1 ring-zinc-500/10">
+          <Image src={logo} alt="" width={22} height={22} className="size-[22px] object-contain" />
+        </span>
+      ) : SymbolIcon ? (
+        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-zinc-100 dark:bg-white/10">
+          <SymbolIcon aria-hidden="true" size={18} strokeWidth={1.6} />
+        </span>
+      ) : null}
+      {name}
+    </li>
+  )
+}
+
 const About = ({ isDarkMode }) => {
   return (
     <motion.div id='about' className='w-full px-6 sm:px-[8%] py-10 scroll-mt-20'
@@ -79,24 +144,28 @@ const About = ({ isDarkMode }) => {
               </motion.li>
             ))}
           </motion.ul>
-
-          <section id="tools" className="mt-9 scroll-mt-24 text-left" aria-labelledby="tools-title">
-            <h3 id="tools-title" className="font-Ovo text-2xl">Tools I use</h3>
-            <dl className="mt-3 divide-y divide-zinc-500/20 text-sm leading-relaxed">
-              {toolGroups.map(([group, tools]) => (
-                <div key={group} className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr]">
-                  <dt className="font-medium">{group}</dt>
-                  <dd className="text-zinc-600 dark:text-zinc-300">{tools}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-4 rounded-2xl bg-violet-50 p-5 text-sm leading-relaxed dark:bg-violet-400/10">
-              <h4 className="mb-1 font-medium text-violet-900 dark:text-violet-200">GIS &amp; cybersecurity · Postgraduate study</h4>
-              <p>{coursework}</p>
-            </div>
-          </section>
         </motion.div>
       </motion.div>
+
+      <section id="tools" className="mx-auto max-w-5xl scroll-mt-24 text-left" aria-labelledby="tools-title">
+        <h3 id="tools-title" className="font-Ovo text-3xl">Tools I use</h3>
+        <dl className="mt-4 divide-y divide-zinc-500/20 text-sm">
+          {toolGroups.map(([group, tools]) => (
+            <div key={group} className="grid gap-3 py-4 md:grid-cols-[10rem_minmax(0,1fr)]">
+              <dt className="font-medium md:pt-1">{group}</dt>
+              <dd>
+                <ul className="flex flex-wrap gap-x-5 gap-y-3">
+                  {tools.split(', ').map(name => <Tool key={name} name={name} />)}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-4 rounded-2xl bg-violet-50 p-5 text-sm leading-relaxed dark:bg-violet-400/10">
+          <h4 className="mb-1 font-medium text-violet-900 dark:text-violet-200">GIS &amp; cybersecurity · Postgraduate study</h4>
+          <p>{coursework}</p>
+        </div>
+      </section>
     </motion.div>
   )
 }
